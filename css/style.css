@@ -18,11 +18,11 @@
     --card-shadow: 0 4px 18px rgba(24, 24, 27, 0.04), 0 2px 6px rgba(24, 24, 27, 0.02);
     --hover-shadow: 0 16px 36px -4px rgba(245, 158, 11, 0.2), 0 6px 14px -2px rgba(24, 24, 27, 0.08);
     
-    /* Ultra-Frosted Navigation Glassmorphism (Crystal Clear Glass) */
-    --nav-glass-bg: rgba(255, 255, 255, 0.45);
-    --nav-glass-blur: blur(28px) saturate(210%);
-    --nav-glass-border: 1px solid rgba(228, 228, 231, 0.45);
-    --nav-glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    /* Ultra-Frosted Navigation Glassmorphism */
+    --nav-glass-bg: rgba(255, 255, 255, 0.94);
+    --nav-glass-blur: blur(18px) saturate(180%);
+    --nav-glass-border: 1px solid rgba(228, 228, 231, 0.85);
+    --nav-glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     
     --success: #10b981;
     --warning: #f59e0b;
@@ -56,11 +56,11 @@
     --card-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
     --hover-shadow: 0 20px 40px -10px rgba(245, 158, 11, 0.35);
     
-    /* Ultra-Frosted Navigation Glassmorphism - Dark Mode (Crystal Clear Dark Glass) */
-    --nav-glass-bg: rgba(9, 13, 22, 0.48);
-    --nav-glass-blur: blur(28px) saturate(210%);
-    --nav-glass-border: 1px solid rgba(255, 255, 255, 0.08);
-    --nav-glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    /* Ultra-Frosted Navigation Glassmorphism - Dark Mode */
+    --nav-glass-bg: rgba(9, 13, 22, 0.92);
+    --nav-glass-blur: blur(18px) saturate(180%);
+    --nav-glass-border: 1px solid rgba(255, 255, 255, 0.12);
+    --nav-glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     
     --success: #34d399;
     --warning: #f59e0b;
@@ -2233,11 +2233,11 @@ html {
 
 /* Header & Nav */
 .header-nav {
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    background: var(--glass-bg) !important;
-    border-bottom: 1px solid var(--glass-border) !important;
-    box-shadow: var(--glass-shadow) !important;
+    backdrop-filter: var(--nav-glass-blur) !important;
+    -webkit-backdrop-filter: var(--nav-glass-blur) !important;
+    background: var(--nav-glass-bg) !important;
+    border-bottom: var(--nav-glass-border) !important;
+    box-shadow: var(--nav-glass-shadow) !important;
     transition: var(--transition-smooth) !important;
 }
 
@@ -4924,10 +4924,10 @@ pre, code {
 /* Floating Scroll To Top Button */
 .floating-top-btn {
     position: fixed !important;
-    bottom: 25px !important;
-    right: 25px !important;
-    width: 46px !important;
-    height: 46px !important;
+    bottom: 18px !important;
+    right: 18px !important;
+    width: 42px !important;
+    height: 42px !important;
     border-radius: 50% !important;
     background: var(--primary-gradient) !important;
     color: #ffffff !important;
@@ -5925,11 +5925,11 @@ pre, code {
 
     /* Floating Scroll To Top Button on Mobile */
     .floating-top-btn {
-        bottom: 18px !important;
-        right: 16px !important;
-        width: 42px !important;
-        height: 42px !important;
-        font-size: 1.1rem !important;
+        bottom: 14px !important;
+        right: 14px !important;
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 1rem !important;
     }
 
     /* Prevent utility / tab / modal buttons from forced 100% width */
@@ -5944,12 +5944,20 @@ pre, code {
     .mobile-view-tabs .btn,
     .tabs .btn,
     .theme-switch,
-    .hamburger-btn,
     .back-to-home-btn,
     #modal-close-btn,
     #info-modal-close,
     #drawer-close-btn {
         width: auto !important;
+    }
+
+    /* Keep mobile hamburger menu button perfectly circular and unsquished */
+    .hamburger-btn {
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
     }
 
     /* Tool card text boundary safeguard */

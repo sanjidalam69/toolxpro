@@ -747,7 +747,7 @@ document.addEventListener("DOMContentLoaded", () => {
             detectedCameraMeta = null;
             canvasPixelStats = null;
             if (imageFileInput) imageFileInput.value = "";
-            if (previewImgTag) previewImgTag.src = "";
+            if (previewImgTag) previewImgTag.removeAttribute("src");
             if (imagePreviewCard) imagePreviewCard.style.display = "none";
             if (imageDropzone) imageDropzone.style.display = "block";
             if (scanImageBtn) scanImageBtn.disabled = true;
