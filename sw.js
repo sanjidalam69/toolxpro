@@ -1,10 +1,10 @@
-// ToolX Pro Service Worker (PWA Engine v79.0)
-const CACHE_NAME = 'toolxpro-pwa-v79';
+// ToolX Pro Service Worker (PWA Engine v80.0)
+const CACHE_NAME = 'toolxpro-pwa-v80';
 const STATIC_ASSETS = [
     '/',
-    '/css/style.css?v=79.0',
-    '/js/layout.js?v=79.0',
-    '/js/main.js',
+    '/css/style.css?v=80.0',
+    '/js/layout.js?v=80.0',
+    '/js/main.js?v=80.0',
     '/site.webmanifest',
     '/images/icon-512.png',
     '/images/favicon-192x192.png',
@@ -37,7 +37,7 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// Fetch: Network-First for HTML/Navigations, Stale-While-Revalidate for static assets, Bypass for AdSense & APIs
+// Fetch: Network-First for HTML/Navigations, Stale-While-Revalidate for static assets, Direct network for AdSense & APIs
 self.addEventListener('fetch', (event) => {
     const request = event.request;
     const url = new URL(request.url);
