@@ -236,12 +236,38 @@ document.addEventListener("DOMContentLoaded", () => {
         { regex: /\bwe are\b/gi, repl: "we're" }
     ];
 
-    // Extra Plain-English Simplifications for Deep Rewrite mode
-    const DEEP_REWRITE_RULES = [
+    // Broad Natural-Style & Readability Rules (applies cleanly to formal drafts)
+    const GENERAL_STYLE_RULES = [
+        { regex: /\bdue to the fact that\b/gi, repl: "because" },
+        { regex: /\bin the event that\b/gi, repl: "if" },
+        { regex: /\bwith regard to\b/gi, repl: "about" },
+        { regex: /\bat this point in time\b/gi, repl: "now" },
         { regex: /\bin order to\b/gi, repl: "to" },
+        { regex: /\ba large number of\b/gi, repl: "many" },
+        { regex: /\ba significant number of\b/gi, repl: "many" },
+        { regex: /\bit can be seen that\b/gi, repl: "clearly," },
+        { regex: /\bthere is a need to\b/gi, repl: "we need to" },
+        { regex: /\bis able to\b/gi, repl: "can" },
+        { regex: /\bare able to\b/gi, repl: "can" },
         { regex: /\butilize\b/gi, repl: "use" },
         { regex: /\butilizes\b/gi, repl: "uses" },
         { regex: /\butilizing\b/gi, repl: "using" },
+        { regex: /\bassist\b/gi, repl: "help" },
+        { regex: /\bassisting\b/gi, repl: "helping" },
+        { regex: /\ban important role\b/gi, repl: "a key role" },
+        { regex: /\bimportant role\b/gi, repl: "key role" },
+        { regex: /\bobtain\b/gi, repl: "get" },
+        { regex: /\bdemonstrate\b/gi, repl: "show" },
+        { regex: /\bapproximately\b/gi, repl: "about" },
+        { regex: /\bindividuals\b/gi, repl: "people" },
+        { regex: /\badditionally\b/gi, repl: "also" },
+        { regex: /\bconsequently\b/gi, repl: "as a result" },
+        { regex: /\bnevertheless\b/gi, repl: "even so" },
+        { regex: /\bcurrently\b/gi, repl: "now" }
+    ];
+
+    // Extra Plain-English Simplifications for Deep Rewrite mode
+    const DEEP_REWRITE_RULES = [
         { regex: /\bfacilitate\b/gi, repl: "help" },
         { regex: /\bsubsequently\b/gi, repl: "later" },
         { regex: /\bprior to\b/gi, repl: "before" },
@@ -250,46 +276,42 @@ document.addEventListener("DOMContentLoaded", () => {
         { regex: /\bendeavor\b/gi, repl: "try" },
         { regex: /\bis designed to\b/gi, repl: "helps" },
         { regex: /\ballows users to\b/gi, repl: "lets you" },
-        { regex: /\ba significant number of\b/gi, repl: "many" },
-        { regex: /\bdue to the fact that\b/gi, repl: "because" },
-        { regex: /\bfor the purpose of\b/gi, repl: "for" }
+        { regex: /\bfor the purpose of\b/gi, repl: "for" },
+        { regex: /\bnumerous\b/gi, repl: "many" },
+        { regex: /\bsignificant\b/gi, repl: "major" },
+        { regex: /\brequires\b/gi, repl: "needs" },
+        { regex: /\brequire\b/gi, repl: "need" },
+        { regex: /\bregarding\b/gi, repl: "about" },
+        { regex: /\btherefore\b/gi, repl: "so" }
     ];
+
+    function applyRuleList(text, rules, replacedPhrases) {
+        let out = text;
+        rules.forEach(rule => {
+            out = out.replace(rule.regex, (match, offset, full) => {
+                let repl = rule.repl;
+                const prevTrimmed = offset > 0 ? full.slice(0, offset).trimEnd() : "";
+                const atSentenceStart = prevTrimmed.length === 0 || /[.!?\n]$/.test(prevTrimmed);
+                if (atSentenceStart && /^[A-Z]/.test(match) && /^[a-z]/.test(repl)) {
+                    repl = repl.charAt(0).toUpperCase() + repl.slice(1);
+                }
+                replacedPhrases.push({ original: match, replacedWith: repl });
+                return repl;
+            });
+        });
+        return out;
+    }
 
     function runClientHumanizer(rawText, mode) {
         let humanized = rawText;
         let replacedPhrases = [];
 
-        // Apply cliché elimination
-        REPLACEMENT_RULES.forEach(rule => {
-            if (rule.regex.test(humanized)) {
-                humanized = humanized.replace(rule.regex, (match) => {
-                    replacedPhrases.push({ original: match, replacedWith: rule.repl });
-                    return rule.repl;
-                });
-            }
-        });
-
-        // Apply extra plain-English rewrite simplifications in Deep Rewrite mode
+        humanized = applyRuleList(humanized, REPLACEMENT_RULES, replacedPhrases);
+        humanized = applyRuleList(humanized, GENERAL_STYLE_RULES, replacedPhrases);
         if (mode === "stealth") {
-            DEEP_REWRITE_RULES.forEach(rule => {
-                if (rule.regex.test(humanized)) {
-                    humanized = humanized.replace(rule.regex, (match) => {
-                        replacedPhrases.push({ original: match, replacedWith: rule.repl });
-                        return rule.repl;
-                    });
-                }
-            });
+            humanized = applyRuleList(humanized, DEEP_REWRITE_RULES, replacedPhrases);
         }
-
-        // Apply contractions
-        CONTRACTIONS_MAP.forEach(rule => {
-            if (rule.regex.test(humanized)) {
-                humanized = humanized.replace(rule.regex, (match) => {
-                    replacedPhrases.push({ original: match, replacedWith: rule.repl });
-                    return rule.repl;
-                });
-            }
-        });
+        humanized = applyRuleList(humanized, CONTRACTIONS_MAP, replacedPhrases);
 
         // Normalize extra double spaces without collapsing paragraph breaks
         humanized = humanized.replace(/^#{1,6}\s+[^\n]+\n*/gm, '').replace(/ {2,}/g, ' ').trim();
@@ -297,9 +319,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const editCount = replacedPhrases.length;
         return {
             humanized,
-            aiScoreBefore: editCount > 0 ? Math.min(95, 55 + editCount * 8) : 30,
-            humanScoreAfter: editCount > 0 ? 96 : 98,
-            aiPhrasesReplaced: replacedPhrases.slice(0, 12)
+            editCount,
+            aiPhrasesReplaced: replacedPhrases.slice(0, 15)
         };
     }
 
@@ -346,15 +367,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const outWords = humanizedText.trim() ? humanizedText.trim().split(/\s+/).length : 0;
         outputWordCount.textContent = `${outWords} words`;
 
-        // Update Badges
-        const humanScore = result.humanScoreAfter || 98;
+        // Update Badges honestly based on actual edits made
+        const totalEdits = typeof result.editCount === "number" ? result.editCount : phrases.length;
         humanScoreBadge.style.display = "inline-flex";
-        humanScoreBadge.textContent = `🌿 ${humanScore}% Human Score`;
-
-        if (phrases.length > 0) {
-            clichesRemovedCount.textContent = `✨ ${phrases.length} AI clichés neutralized`;
+        if (totalEdits > 0) {
+            humanScoreBadge.textContent = "🌿 Natural Clarity Applied";
+            clichesRemovedCount.textContent = `✨ ${totalEdits} ${totalEdits === 1 ? "style refinement" : "style refinements"} applied`;
         } else {
-            clichesRemovedCount.textContent = `✨ 100% Human Flow Applied`;
+            humanScoreBadge.textContent = "🌿 Text Already Clear";
+            clichesRemovedCount.textContent = "✨ No clichés or stiff phrases detected";
         }
 
         // Show Output Action Controls
