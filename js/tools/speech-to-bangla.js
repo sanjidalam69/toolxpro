@@ -393,7 +393,7 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem("toolx_pending_unicode", text);
         showToast("বিজয় কনভার্টারে যাচ্ছি...", "✍️");
         setTimeout(() => {
-            window.location.href = "bangla-unicode.html";
+            window.location.href = "bangla-unicode";
         }, 250);
     });
 

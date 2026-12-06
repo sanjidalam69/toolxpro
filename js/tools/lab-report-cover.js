@@ -1161,7 +1161,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnBackSelection) {
         btnBackSelection.addEventListener("click", () => {
-            window.location.href = "lab-report-cover.html";
+            window.location.href = "lab-report-cover";
         });
     }
 

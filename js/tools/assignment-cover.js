@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Back button → go back to landing
     if (btnBackSelection) {
         btnBackSelection.addEventListener("click", () => {
-            window.location.href = "assignment-cover.html";
+            window.location.href = "assignment-cover";
         });
     }
 
@@ -868,8 +868,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnStickyPreview) btnStickyPreview.addEventListener("click", () => setMobileView("preview"));
     if (btnStickyEdit) btnStickyEdit.addEventListener("click", () => setMobileView("edit"));
-    if (btnStickyPdf && btnDlPdf) btnStickyPdf.addEventListener("click", () => btnDlPdf.click());
-    if (btnStickyPng && btnDlPng) btnStickyPng.addEventListener("click", () => btnDlPng.click());
 
     window.addEventListener('resize', resizePreview);
     window.addEventListener('orientationchange', () => setTimeout(resizePreview, 200));
@@ -945,6 +943,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnPreviewDlPng) btnPreviewDlPng.addEventListener("click", downloadPNG);
     if (btnDlPdf) btnDlPdf.addEventListener("click", downloadPDF);
     if (btnPreviewDlPdf) btnPreviewDlPdf.addEventListener("click", downloadPDF);
+    if (btnStickyPdf && btnDlPdf) btnStickyPdf.addEventListener("click", () => btnDlPdf.click());
+    if (btnStickyPng && btnDlPng) btnStickyPng.addEventListener("click", () => btnDlPng.click());
 
     // ── Initial Render & Page Mode Setup ──────────────────────────────
     const urlParams = new URLSearchParams(window.location.search);
@@ -952,7 +952,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnBackSelection) {
         btnBackSelection.addEventListener("click", () => {
-            window.location.href = "assignment-cover.html";
+            window.location.href = "assignment-cover";
         });
     }
 
