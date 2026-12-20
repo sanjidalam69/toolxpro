@@ -3,7 +3,7 @@
     <!-- Homepage -->
     <url>
         <loc>https://toolxpro.live/</loc>
-        <lastmod>2026-12-07</lastmod>
+        <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
     </url>
@@ -43,7 +43,7 @@
     <!-- 6 Category Hub Pages (Hub-and-Spoke Architecture) -->
     <url>
         <loc>https://toolxpro.live/blog</loc>
-        <lastmod>2026-12-07</lastmod>
+        <lastmod>2026-12-20</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -162,6 +162,30 @@
         <lastmod>2026-12-07</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.85</priority>
+    </url>
+    <url>
+        <loc>https://toolxpro.live/blog/bangladesh-passport-nid-photo-size-guide</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://toolxpro.live/blog/ssc-hsc-gpa-golden-a-plus-rules-bd</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://toolxpro.live/blog/bijoy-to-unicode-bangla-font-guide</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://toolxpro.live/blog/ugc-bangladesh-university-grading-scale-guide</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
     </url>
 
     <!-- 25 Production Utility Tools -->
