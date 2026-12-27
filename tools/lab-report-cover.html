@@ -230,65 +230,197 @@
         }
         .form-section-title:first-child { margin-top: 0; }
 
-        /* Template Picker Grid */
+        /* Minimalist Scrollable Visual Template Carousel */
+        .tpl-carousel-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            width: 100%;
+            min-width: 0;
+        }
+        .tpl-nav-arrow {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            padding: 0;
+        }
+        .tpl-nav-arrow:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
         .template-picker {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x proximity;
+            gap: 10px;
+            padding: 4px 2px 10px 2px;
+            margin: 0;
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 transparent;
+            flex: 1;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+        .template-picker::-webkit-scrollbar {
+            height: 5px;
+        }
+        .template-picker::-webkit-scrollbar-track {
+            background: rgba(148, 163, 184, 0.15);
+            border-radius: 99px;
+        }
+        .template-picker::-webkit-scrollbar-thumb {
+            background: #64748b;
+            border-radius: 99px;
         }
         .tpl-btn {
-            border: 1.5px solid var(--border-color);
-            border-radius: 10px;
-            padding: 10px 6px;
+            flex: 0 0 78px !important;
+            width: 78px !important;
+            min-width: 78px !important;
+            max-width: 78px !important;
+            scroll-snap-align: start;
+            border: none;
+            border-radius: 8px;
+            padding: 0;
             cursor: pointer !important;
             user-select: none !important;
             text-align: center;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-weight: 600;
-            background: var(--bg-primary);
-            color: var(--text-primary) !important;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+            color: var(--text-secondary) !important;
+            transition: transform 0.18s ease, color 0.18s ease;
             touch-action: manipulation;
             position: relative;
             z-index: 2;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 3px;
-            min-height: 56px;
+            justify-content: flex-start;
+            gap: 5px;
             box-sizing: border-box;
         }
-        .tpl-btn * {
-            pointer-events: none !important;
+        .tpl-btn * { pointer-events: none !important; }
+        .tpl-thumb {
+            width: 74px;
+            height: 102px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 7px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
         }
-        .tpl-btn span {
-            color: inherit !important;
-        }
-        .tpl-btn .tpl-icon {
-            font-size: 1.35rem;
+        .tpl-thumb svg {
+            width: 100%;
+            height: 100%;
             display: block;
-            line-height: 1;
-            margin-bottom: 2px;
         }
-        .tpl-btn:hover {
+        .tpl-btn:hover .tpl-thumb {
             border-color: #f57c00 !important;
-            transform: translateY(-1px);
+            transform: translateY(-2px);
         }
-        .tpl-btn:active {
-            transform: scale(0.96) !important;
-        }
+        .tpl-btn:active { transform: scale(0.97) !important; }
         .tpl-btn.active {
-            border-color: #f57c00 !important;
-            background: #fff7ed !important;
-            color: #c2410c !important;
+            color: var(--text-primary) !important;
             font-weight: 700 !important;
-            box-shadow: 0 0 0 1.5px #f57c00, 0 4px 12px rgba(245, 124, 0, 0.2) !important;
         }
-        [data-theme="dark"] .tpl-btn.active {
-            background: rgba(245, 124, 0, 0.16) !important;
-            color: #fbbf24 !important;
+        .tpl-btn.active .tpl-thumb {
+            border: 2px solid #f57c00 !important;
+            box-shadow: 0 0 0 2px rgba(245, 124, 0, 0.2), 0 4px 10px rgba(245, 124, 0, 0.18) !important;
+        }
+        [data-theme="dark"] .tpl-btn.active .tpl-thumb {
+            border-color: #fb923c !important;
+        }
+        .tpl-label {
+            display: block;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+
+        /* Minimalist Border Toggle Row */
+        .border-toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            padding-top: 6px;
+        }
+        .switch-pill {
+            position: relative;
+            display: inline-block;
+            width: 38px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+        .switch-pill input { opacity: 0; width: 0; height: 0; }
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #cbd5e1;
+            border-radius: 999px;
+            transition: background 0.2s ease;
+        }
+        .switch-slider::before {
+            content: "";
+            position: absolute;
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+            transition: transform 0.2s ease;
+        }
+        .switch-pill input:checked + .switch-slider { background: var(--primary, #f57c00); }
+        .switch-pill input:checked + .switch-slider::before { transform: translateX(16px); }
+        .border-toggle-label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Lab Preview Border Override */
+        #a4-preview.no-border > div {
+            border-width: 0 !important;
+            outline: none !important;
+        }
+        #a4-preview.no-border > div > div[style*="border: 1px solid"] {
+            border-color: transparent !important;
+        }
+        #a4-preview.force-border::after {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border: 2px solid #003366;
+            pointer-events: none;
+            z-index: 20;
         }
 
         .input-grid {
@@ -839,38 +971,6 @@
                 min-height: 44px;
                 border-radius: 10px !important;
             }
-            .template-picker {
-                display: flex !important;
-                flex-direction: row !important;
-                flex-wrap: nowrap !important;
-                overflow-x: auto !important;
-                -webkit-overflow-scrolling: touch !important;
-                scroll-snap-type: x mandatory !important;
-                gap: 10px !important;
-                padding: 4px 4px 12px 4px !important;
-                margin-bottom: 12px !important;
-                scrollbar-width: thin !important;
-                min-width: 0 !important;
-                width: 100% !important;
-                box-sizing: border-box !important;
-            }
-            .template-picker::-webkit-scrollbar {
-                height: 5px;
-            }
-            .template-picker::-webkit-scrollbar-thumb {
-                background: #f57c00;
-                border-radius: 4px;
-            }
-            .tpl-btn {
-                flex: 0 0 135px !important;
-                min-width: 135px !important;
-                max-width: 135px !important;
-                scroll-snap-align: start !important;
-                min-height: 62px !important;
-                padding: 10px 8px !important;
-                font-size: 0.78rem !important;
-                border-radius: 12px !important;
-            }
             .mobile-tab-btn {
                 min-height: 42px;
                 font-size: 0.88rem;
@@ -1262,51 +1362,163 @@
                                 </div>
 
                                 <div class="form-group-lab">
-                                    <label style="display:flex; justify-content:space-between; align-items:center;">
-                                        <span>Lab Report Template:</span>
-                                        <span style="font-size:0.75rem; color:var(--text-secondary); font-weight:600;">(↔ Swipe to choose)</span>
-                                    </label>
-                                    <div class="template-picker">
-                                        <button type="button" class="tpl-btn active" data-tpl="eng-border">
-                                            <span class="tpl-icon">📐</span>
-                                            <span>Engineering Border</span>
-                                        </button>
-                                        <button type="button" class="tpl-btn" data-tpl="modern-tech">
-                                            <span class="tpl-icon">⚡</span>
-                                            <span>Modern Tech</span>
-                                        </button>
-                                        <button type="button" class="tpl-btn" data-tpl="lab-matrix">
-                                            <span class="tpl-icon">📊</span>
-                                            <span>Scientific Matrix</span>
-                                        </button>
-                                        <button type="button" class="tpl-btn" data-tpl="formal-crest">
-                                            <span class="tpl-icon">🏛️</span>
-                                            <span>Formal Crest</span>
-                                        </button>
-                                        <button type="button" class="tpl-btn" data-tpl="emerald-bio">
-                                            <span class="tpl-icon">🧪</span>
-                                            <span>Emerald Bio-Lab</span>
-                                        </button>
-                                        <button type="button" class="tpl-btn" data-tpl="monochrome-print">
-                                            <span class="tpl-icon">🖨️</span>
-                                            <span>Ink-Saver (B&W)</span>
-                                        </button>
-                                        <button type="button" class="tpl-btn" data-tpl="executive-navy">
-                                            <span class="tpl-icon">👔</span>
-                                            <span>Executive Navy</span>
-                                        </button>
-                                        <button type="button" class="tpl-btn" data-tpl="circuit-dark">
-                                            <span class="tpl-icon">🔌</span>
-                                            <span>Circuit Cyber</span>
-                                        </button>
-                                        <button type="button" class="tpl-btn" data-tpl="clean-academic">
-                                            <span class="tpl-icon">📜</span>
-                                            <span>Clean Academic</span>
-                                        </button>
-                                        <button type="button" class="tpl-btn" data-tpl="minimalist-sharp">
-                                            <span class="tpl-icon">✨</span>
-                                            <span>Minimalist Sharp</span>
-                                        </button>
+                                    <label style="margin-bottom:8px; display:block;">Template</label>
+                                    <div class="tpl-carousel-wrap">
+                                        <button type="button" class="tpl-nav-arrow" id="tpl-prev-btn" aria-label="Scroll templates left">&lsaquo;</button>
+                                        <div class="template-picker" id="template-picker">
+                                            <button type="button" class="tpl-btn active" data-tpl="eng-border" title="Engineering Border">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <rect x="4" y="4" width="64" height="90" stroke="#003366" stroke-width="1.5"/>
+                                                        <rect x="7" y="7" width="58" height="84" stroke="#003366" stroke-width="0.6"/>
+                                                        <rect x="14" y="13" width="44" height="4" rx="1" fill="#003366"/>
+                                                        <circle cx="36" cy="26" r="6" fill="#dbeafe" stroke="#003366" stroke-width="0.8"/>
+                                                        <rect x="20" y="36" width="32" height="5" rx="1" fill="#003366"/>
+                                                        <rect x="16" y="45" width="40" height="3" rx="1" fill="#64748b"/>
+                                                        <rect x="12" y="56" width="48" height="10" rx="1" stroke="#cbd5e1" stroke-width="0.7"/>
+                                                        <rect x="12" y="71" width="22" height="14" rx="1" fill="#f1f5f9"/>
+                                                        <rect x="38" y="71" width="22" height="14" rx="1" fill="#f1f5f9"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Classic</span>
+                                            </button>
+                                            <button type="button" class="tpl-btn" data-tpl="modern-tech" title="Modern Tech">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <rect x="0" y="0" width="72" height="24" fill="#0284c7"/>
+                                                        <circle cx="17" cy="12" r="5" fill="#ffffff"/>
+                                                        <rect x="26" y="9" width="36" height="3.5" rx="1" fill="#ffffff"/>
+                                                        <rect x="14" y="32" width="44" height="5" rx="2" fill="#0284c7"/>
+                                                        <rect x="12" y="42" width="48" height="12" rx="2" fill="#f0f9ff" stroke="#bae6fd" stroke-width="0.8"/>
+                                                        <rect x="12" y="61" width="22" height="22" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+                                                        <rect x="38" y="61" width="22" height="22" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Tech</span>
+                                            </button>
+                                            <button type="button" class="tpl-btn" data-tpl="lab-matrix" title="Scientific Matrix">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <rect x="8" y="10" width="56" height="78" stroke="#334155" stroke-width="1"/>
+                                                        <rect x="8" y="10" width="56" height="14" fill="#f1f5f9"/>
+                                                        <circle cx="18" cy="17" r="4.5" fill="#cbd5e1"/>
+                                                        <rect x="26" y="15" width="30" height="3.5" rx="1" fill="#1e293b"/>
+                                                        <line x1="8" y1="36" x2="64" y2="36" stroke="#cbd5e1" stroke-width="0.8"/>
+                                                        <line x1="8" y1="48" x2="64" y2="48" stroke="#cbd5e1" stroke-width="0.8"/>
+                                                        <line x1="8" y1="60" x2="64" y2="60" stroke="#cbd5e1" stroke-width="0.8"/>
+                                                        <line x1="36" y1="60" x2="36" y2="88" stroke="#cbd5e1" stroke-width="0.8"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Matrix</span>
+                                            </button>
+                                            <button type="button" class="tpl-btn" data-tpl="formal-crest" title="Formal Crest">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <rect x="5" y="5" width="62" height="88" stroke="#1e293b" stroke-width="1"/>
+                                                        <circle cx="36" cy="20" r="7" fill="#e2e8f0" stroke="#1e293b" stroke-width="0.8"/>
+                                                        <rect x="16" y="31" width="40" height="3.5" rx="1" fill="#0f172a"/>
+                                                        <rect x="22" y="39" width="28" height="4" rx="1" fill="#334155"/>
+                                                        <line x1="18" y1="48" x2="54" y2="48" stroke="#94a3b8" stroke-width="0.8"/>
+                                                        <rect x="14" y="54" width="44" height="12" rx="1" fill="#f8fafc"/>
+                                                        <rect x="14" y="72" width="20" height="14" rx="1" fill="#f1f5f9"/>
+                                                        <rect x="38" y="72" width="20" height="14" rx="1" fill="#f1f5f9"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Formal</span>
+                                            </button>
+                                            <button type="button" class="tpl-btn" data-tpl="emerald-bio" title="Emerald Bio-Lab">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <rect x="0" y="0" width="72" height="8" fill="#059669"/>
+                                                        <circle cx="36" cy="20" r="6" fill="#d1fae5" stroke="#059669" stroke-width="0.9"/>
+                                                        <rect x="16" y="30" width="40" height="4" rx="1" fill="#065f46"/>
+                                                        <rect x="14" y="39" width="44" height="10" rx="2" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="0.8"/>
+                                                        <rect x="14" y="56" width="20" height="22" rx="2" fill="#f8fafc" stroke="#d1d5db" stroke-width="0.7"/>
+                                                        <rect x="38" y="56" width="20" height="22" rx="2" fill="#f8fafc" stroke="#d1d5db" stroke-width="0.7"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Emerald</span>
+                                            </button>
+                                            <button type="button" class="tpl-btn" data-tpl="monochrome-print" title="Ink-Saver B&W">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <rect x="6" y="6" width="60" height="86" stroke="#111827" stroke-width="0.9"/>
+                                                        <circle cx="36" cy="19" r="5.5" stroke="#111827" stroke-width="0.9"/>
+                                                        <rect x="16" y="29" width="40" height="3.5" rx="1" fill="#111827"/>
+                                                        <rect x="20" y="36" width="32" height="3" rx="1" fill="#4b5563"/>
+                                                        <rect x="14" y="45" width="44" height="12" rx="1" stroke="#9ca3af" stroke-width="0.8"/>
+                                                        <rect x="14" y="64" width="20" height="18" rx="1" stroke="#d1d5db" stroke-width="0.8"/>
+                                                        <rect x="38" y="64" width="20" height="18" rx="1" stroke="#d1d5db" stroke-width="0.8"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Ink-Saver</span>
+                                            </button>
+                                            <button type="button" class="tpl-btn" data-tpl="executive-navy" title="Executive Navy">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <rect x="0" y="0" width="72" height="26" fill="#0f172a"/>
+                                                        <circle cx="36" cy="12" r="5.5" fill="#ffffff" fill-opacity="0.22"/>
+                                                        <rect x="16" y="20" width="40" height="3" rx="1" fill="#ffffff"/>
+                                                        <rect x="18" y="34" width="36" height="5" rx="1" fill="#0f172a"/>
+                                                        <rect x="14" y="45" width="44" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+                                                        <rect x="14" y="65" width="20" height="18" rx="2" fill="#f1f5f9"/>
+                                                        <rect x="38" y="65" width="20" height="18" rx="2" fill="#f1f5f9"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Navy</span>
+                                            </button>
+                                            <button type="button" class="tpl-btn" data-tpl="circuit-dark" title="Circuit Cyber">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <rect x="0" y="0" width="72" height="98" fill="#0f172a"/>
+                                                        <rect x="6" y="6" width="60" height="86" stroke="#38bdf8" stroke-width="0.8"/>
+                                                        <circle cx="36" cy="20" r="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+                                                        <rect x="16" y="30" width="40" height="3.5" rx="1" fill="#38bdf8"/>
+                                                        <rect x="18" y="38" width="36" height="4" rx="1" fill="#ffffff"/>
+                                                        <rect x="14" y="49" width="44" height="12" rx="1" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
+                                                        <rect x="14" y="67" width="20" height="16" rx="1" fill="#1e293b"/>
+                                                        <rect x="38" y="67" width="20" height="16" rx="1" fill="#1e293b"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Circuit</span>
+                                            </button>
+                                            <button type="button" class="tpl-btn" data-tpl="clean-academic" title="Clean Academic">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <circle cx="36" cy="18" r="6" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+                                                        <rect x="14" y="28" width="44" height="4" rx="1" fill="#1e293b"/>
+                                                        <line x1="20" y1="36" x2="52" y2="36" stroke="#003366" stroke-width="1.2"/>
+                                                        <rect x="20" y="42" width="32" height="4" rx="1" fill="#334155"/>
+                                                        <rect x="14" y="52" width="44" height="10" rx="1" fill="#f8fafc"/>
+                                                        <rect x="14" y="68" width="20" height="16" rx="1" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+                                                        <rect x="38" y="68" width="20" height="16" rx="1" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Academic</span>
+                                            </button>
+                                            <button type="button" class="tpl-btn" data-tpl="minimalist-sharp" title="Minimalist Sharp">
+                                                <span class="tpl-thumb">
+                                                    <svg viewBox="0 0 72 98" fill="none">
+                                                        <rect x="8" y="10" width="4" height="20" fill="#0f172a"/>
+                                                        <rect x="16" y="12" width="36" height="4" rx="1" fill="#0f172a"/>
+                                                        <rect x="16" y="19" width="24" height="2.5" rx="1" fill="#64748b"/>
+                                                        <line x1="8" y1="36" x2="64" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+                                                        <rect x="8" y="42" width="56" height="12" rx="1" fill="#f8fafc"/>
+                                                        <rect x="8" y="62" width="26" height="20" rx="1" fill="#f8fafc"/>
+                                                        <rect x="38" y="62" width="26" height="20" rx="1" fill="#f8fafc"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="tpl-label">Minimal</span>
+                                            </button>
+                                        </div>
+                                        <button type="button" class="tpl-nav-arrow" id="tpl-next-btn" aria-label="Scroll templates right">&rsaquo;</button>
+                                    </div>
+                                    <div class="border-toggle-row">
+                                        <label class="switch-pill" for="inp-border">
+                                            <input type="checkbox" id="inp-border" checked>
+                                            <span class="switch-slider"></span>
+                                        </label>
+                                        <label for="inp-border" class="border-toggle-label">Border</label>
                                     </div>
                                 </div>
 
@@ -1847,9 +2059,9 @@
     </div>
 
     <!-- Core Layout & Script -->
-    <script src="../js/layout.js?v=80.0"></script>
-    <script src="../js/bd-universities.js?v=80.0"></script>
-    <script src="../js/tools/lab-report-cover.js?v=80.0"></script>
+    <script src="../js/layout.js?v=81.0"></script>
+    <script src="../js/bd-universities.js?v=81.0"></script>
+    <script src="../js/tools/lab-report-cover.js?v=81.0"></script>
 </body>
 </html>
 

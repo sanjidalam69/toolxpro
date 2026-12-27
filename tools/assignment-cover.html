@@ -370,49 +370,189 @@
         }
         .form-section-title:first-child { margin-top: 0; }
 
-        /* Template Picker */
+        /* Minimalist Scrollable Visual Template Carousel */
+        .tpl-section-box {
+            margin-bottom: 14px;
+        }
+        .tpl-carousel-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            width: 100%;
+            min-width: 0;
+        }
+        .tpl-nav-arrow {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            padding: 0;
+        }
+        .tpl-nav-arrow:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
         .template-picker {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 5px;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x proximity;
+            gap: 10px;
+            padding: 4px 2px 10px 2px;
+            margin: 0;
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 transparent;
+            flex: 1;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+        .template-picker::-webkit-scrollbar {
+            height: 5px;
+        }
+        .template-picker::-webkit-scrollbar-track {
+            background: rgba(148, 163, 184, 0.15);
+            border-radius: 99px;
+        }
+        .template-picker::-webkit-scrollbar-thumb {
+            background: #64748b;
+            border-radius: 99px;
         }
         .tpl-btn {
-            border: 1.5px solid var(--border-color);
-            border-radius: 10px;
-            padding: 10px 6px;
+            flex: 0 0 78px !important;
+            width: 78px !important;
+            min-width: 78px !important;
+            max-width: 78px !important;
+            scroll-snap-align: start;
+            border: none;
+            border-radius: 8px;
+            padding: 0;
             cursor: pointer !important;
             user-select: none !important;
             text-align: center;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-weight: 600;
-            background: var(--bg-primary);
-            color: var(--text-primary) !important;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+            color: var(--text-secondary) !important;
+            transition: transform 0.18s ease, color 0.18s ease;
             touch-action: manipulation;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 3px;
-            min-height: 56px;
+            justify-content: flex-start;
+            gap: 5px;
             box-sizing: border-box;
         }
         .tpl-btn * { pointer-events: none !important; }
-        .tpl-btn span { color: inherit !important; }
-        .tpl-btn .tpl-icon { font-size: 1.35rem; display: block; line-height: 1; margin-bottom: 2px; }
-        .tpl-btn:hover { border-color: #f57c00 !important; transform: translateY(-1px); }
-        .tpl-btn:active { transform: scale(0.96) !important; }
-        .tpl-btn.active {
-            border-color: #f57c00 !important;
-            background: #fff7ed !important;
-            color: #c2410c !important;
-            font-weight: 700 !important;
-            box-shadow: 0 0 0 1.5px #f57c00, 0 4px 12px rgba(245, 124, 0, 0.2) !important;
+        .tpl-thumb {
+            width: 74px;
+            height: 102px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 7px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
         }
-        [data-theme="dark"] .tpl-btn.active {
-            background: rgba(245, 124, 0, 0.16) !important;
-            color: #fbbf24 !important;
+        .tpl-thumb svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .tpl-btn:hover .tpl-thumb {
+            border-color: #f57c00 !important;
+            transform: translateY(-2px);
+        }
+        .tpl-btn:active { transform: scale(0.97) !important; }
+        .tpl-btn.active {
+            color: var(--text-primary) !important;
+            font-weight: 700 !important;
+        }
+        .tpl-btn.active .tpl-thumb {
+            border: 2px solid #f57c00 !important;
+            box-shadow: 0 0 0 2px rgba(245, 124, 0, 0.2), 0 4px 10px rgba(245, 124, 0, 0.18) !important;
+        }
+        [data-theme="dark"] .tpl-btn.active .tpl-thumb {
+            border-color: #fb923c !important;
+        }
+        .tpl-label {
+            display: block;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+
+        /* Minimalist Border Toggle Row */
+        .border-toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            padding-top: 6px;
+        }
+        .switch-pill {
+            position: relative;
+            display: inline-block;
+            width: 38px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+        .switch-pill input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #cbd5e1;
+            border-radius: 999px;
+            transition: background 0.2s ease;
+        }
+        .switch-slider::before {
+            content: "";
+            position: absolute;
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+            transition: transform 0.2s ease;
+        }
+        .switch-pill input:checked + .switch-slider {
+            background: var(--primary, #f57c00);
+        }
+        .switch-pill input:checked + .switch-slider::before {
+            transform: translateX(16px);
+        }
+        .border-toggle-label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            user-select: none;
         }
 
         .input-grid {
@@ -445,38 +585,6 @@
             .form-control-sm {
                 font-size: 16px !important; /* Prevents auto-zoom on iOS Safari */
                 padding: 10px 12px;
-            }
-            .template-picker {
-                display: flex !important;
-                flex-direction: row !important;
-                flex-wrap: nowrap !important;
-                overflow-x: auto !important;
-                -webkit-overflow-scrolling: touch !important;
-                scroll-snap-type: x mandatory !important;
-                gap: 10px !important;
-                padding: 4px 4px 12px 4px !important;
-                margin-bottom: 12px !important;
-                scrollbar-width: thin !important;
-                min-width: 0 !important;
-                width: 100% !important;
-                box-sizing: border-box !important;
-            }
-            .template-picker::-webkit-scrollbar {
-                height: 5px;
-            }
-            .template-picker::-webkit-scrollbar-thumb {
-                background: #f57c00;
-                border-radius: 4px;
-            }
-            .tpl-btn {
-                flex: 0 0 135px !important;
-                min-width: 135px !important;
-                max-width: 135px !important;
-                scroll-snap-align: start !important;
-                min-height: 62px !important;
-                padding: 10px 8px !important;
-                font-size: 0.78rem !important;
-                border-radius: 12px !important;
             }
         }
 
@@ -693,6 +801,31 @@
             font-family: 'Times New Roman', Times, serif;
             color: #111;
             box-sizing: border-box;
+        }
+
+        /* Optional Outer Border Toggle Overrides */
+        #a4-preview.no-border .t-outer-ring,
+        #a4-preview.no-border .t-inner-ring,
+        #a4-preview.no-border .t-corner,
+        #a4-preview.no-border .t-frame,
+        #a4-preview.no-border .t-frame-inner,
+        #a4-preview.no-border .t-orn,
+        #a4-preview.no-border .t-crest-border,
+        #a4-preview.no-border .t-crest-border-inner {
+            display: none !important;
+        }
+        #a4-preview.force-border::after {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border: 2px solid var(--t, #1e3a8a);
+            pointer-events: none;
+            z-index: 20;
+        }
+        #a4-preview.tpl-royal.force-border::after,
+        #a4-preview.tpl-elegant.force-border::after,
+        #a4-preview.tpl-crest.force-border::after {
+            display: none !important;
         }
 
         /* Universal Field Alignment Styles */
@@ -1580,26 +1713,187 @@
                                 </button>
                             </div>
 
-                            <!-- Template Picker -->
-                            <h3 class="form-section-title" style="display:flex; justify-content:space-between; align-items:center;">
-                                <span>🎨 Choose Template</span>
-                                <span style="font-size:0.75rem; color:var(--text-secondary); font-weight:600;">(↔ Swipe to choose)</span>
-                            </h3>
-                            <div class="template-picker">
-                                <button class="tpl-btn active" data-tpl="royal"><span class="tpl-icon">👑</span>Royal Academic</button>
-                                <button class="tpl-btn" data-tpl="banner"><span class="tpl-icon">🏷️</span>Bold Banner</button>
-                                <button class="tpl-btn" data-tpl="split"><span class="tpl-icon">🌓</span>Split Dark</button>
-                                <button class="tpl-btn" data-tpl="elegant"><span class="tpl-icon">✒️</span>Elegant Border</button>
-                                <button class="tpl-btn" data-tpl="card"><span class="tpl-icon">🃏</span>Modern Card</button>
-                                <button class="tpl-btn" data-tpl="minimal"><span class="tpl-icon">📐</span>Clean Minimal</button>
-                                <button class="tpl-btn" data-tpl="geometric"><span class="tpl-icon">🔷</span>Tech Geometric</button>
-                                <button class="tpl-btn" data-tpl="corporate"><span class="tpl-icon">💼</span>Corporate Pro</button>
-                                <button class="tpl-btn" data-tpl="crest"><span class="tpl-icon">🏛️</span>Ivy Classic</button>
-                                <button class="tpl-btn" data-tpl="wave"><span class="tpl-icon">🌊</span>Modern Wave</button>
+                            <!-- Minimalist Scrollable Visual Template Picker -->
+                            <div class="tpl-section-box">
+                                <h3 class="form-section-title" style="margin-bottom:10px;">Template</h3>
+                                <div class="tpl-carousel-wrap">
+                                    <button type="button" class="tpl-nav-arrow" id="tpl-prev-btn" aria-label="Scroll templates left">&lsaquo;</button>
+                                    <div class="template-picker" id="template-picker">
+                                        <button type="button" class="tpl-btn active" data-tpl="royal" title="Royal Academic">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <rect x="4" y="4" width="64" height="90" stroke="#1e3a8a" stroke-width="1.5"/>
+                                                    <rect x="7" y="7" width="58" height="84" stroke="#1e3a8a" stroke-width="0.6"/>
+                                                    <circle cx="36" cy="21" r="7" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1"/>
+                                                    <rect x="16" y="32" width="40" height="4" rx="1" fill="#1e3a8a"/>
+                                                    <rect x="23" y="41" width="26" height="5" rx="2" fill="#1e3a8a"/>
+                                                    <rect x="15" y="51" width="42" height="3" rx="1" fill="#64748b"/>
+                                                    <rect x="20" y="57" width="32" height="2" rx="1" fill="#cbd5e1"/>
+                                                    <rect x="12" y="67" width="21" height="14" rx="1" fill="#f1f5f9"/>
+                                                    <rect x="39" y="67" width="21" height="14" rx="1" fill="#f1f5f9"/>
+                                                    <rect x="24" y="85" width="24" height="3" rx="1" fill="#94a3b8"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Royal</span>
+                                        </button>
+                                        <button type="button" class="tpl-btn" data-tpl="banner" title="Bold Banner">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <rect x="0" y="0" width="12" height="98" fill="#1e3a8a"/>
+                                                    <rect x="12" y="0" width="60" height="26" fill="#eff6ff"/>
+                                                    <circle cx="24" cy="13" r="6" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="1"/>
+                                                    <rect x="34" y="9" width="30" height="3.5" rx="1" fill="#1e3a8a"/>
+                                                    <rect x="34" y="15" width="22" height="2.5" rx="1" fill="#64748b"/>
+                                                    <rect x="18" y="34" width="26" height="5" rx="1" fill="#1e3a8a"/>
+                                                    <rect x="18" y="43" width="46" height="3" rx="1" fill="#334155"/>
+                                                    <rect x="18" y="49" width="36" height="2.5" rx="1" fill="#94a3b8"/>
+                                                    <line x1="18" y1="58" x2="66" y2="58" stroke="#e2e8f0" stroke-width="1"/>
+                                                    <rect x="18" y="64" width="22" height="16" rx="1" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
+                                                    <rect x="44" y="64" width="22" height="16" rx="1" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
+                                                    <rect x="20" y="87" width="44" height="3" rx="1" fill="#cbd5e1"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Banner</span>
+                                        </button>
+                                        <button type="button" class="tpl-btn" data-tpl="split" title="Split Dark">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <rect x="0" y="0" width="72" height="40" fill="#1e3a8a"/>
+                                                    <circle cx="36" cy="14" r="6.5" fill="#ffffff" fill-opacity="0.25"/>
+                                                    <rect x="14" y="24" width="44" height="4" rx="1" fill="#ffffff"/>
+                                                    <rect x="23" y="31" width="26" height="4" rx="2" fill="#ffffff" fill-opacity="0.85"/>
+                                                    <rect x="16" y="48" width="40" height="3.5" rx="1" fill="#334155"/>
+                                                    <rect x="22" y="54" width="28" height="2.5" rx="1" fill="#94a3b8"/>
+                                                    <line x1="14" y1="62" x2="58" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+                                                    <rect x="10" y="67" width="24" height="15" rx="1" fill="#f1f5f9"/>
+                                                    <rect x="38" y="67" width="24" height="15" rx="1" fill="#f1f5f9"/>
+                                                    <rect x="20" y="87" width="32" height="4" rx="2" fill="#e2e8f0"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Split</span>
+                                        </button>
+                                        <button type="button" class="tpl-btn" data-tpl="elegant" title="Elegant Border">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <rect x="5" y="5" width="62" height="88" stroke="#1e3a8a" stroke-width="1.2"/>
+                                                    <rect x="8" y="8" width="56" height="82" stroke="#1e3a8a" stroke-width="0.5" stroke-opacity="0.5"/>
+                                                    <path d="M10 16V10H16M56 10H62V16M10 82V88H16M56 88H62V82" stroke="#1e3a8a" stroke-width="1.4"/>
+                                                    <circle cx="36" cy="24" r="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="0.8"/>
+                                                    <rect x="18" y="34" width="36" height="3.5" rx="1" fill="#1e3a8a"/>
+                                                    <rect x="22" y="42" width="28" height="4" rx="1" fill="#334155"/>
+                                                    <rect x="16" y="51" width="40" height="2.5" rx="1" fill="#94a3b8"/>
+                                                    <rect x="13" y="63" width="21" height="16" rx="1" stroke="#cbd5e1" stroke-width="0.7"/>
+                                                    <rect x="38" y="63" width="21" height="16" rx="1" stroke="#cbd5e1" stroke-width="0.7"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Elegant</span>
+                                        </button>
+                                        <button type="button" class="tpl-btn" data-tpl="card" title="Modern Card">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <rect x="0" y="0" width="72" height="98" fill="#f8fafc"/>
+                                                    <rect x="8" y="8" width="56" height="82" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                                                    <rect x="8" y="8" width="56" height="5" rx="2" fill="#1e3a8a"/>
+                                                    <circle cx="36" cy="24" r="6" fill="#dbeafe"/>
+                                                    <rect x="18" y="33" width="36" height="3.5" rx="1" fill="#1e293b"/>
+                                                    <rect x="22" y="41" width="28" height="4.5" rx="2" fill="#1e3a8a"/>
+                                                    <rect x="15" y="51" width="42" height="2.5" rx="1" fill="#64748b"/>
+                                                    <rect x="14" y="61" width="44" height="19" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.7"/>
+                                                    <line x1="36" y1="61" x2="36" y2="80" stroke="#e2e8f0" stroke-width="0.7"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Card</span>
+                                        </button>
+                                        <button type="button" class="tpl-btn" data-tpl="minimal" title="Clean Minimal">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <circle cx="36" cy="20" r="6" fill="#f1f5f9" stroke="#64748b" stroke-width="0.8"/>
+                                                    <rect x="16" y="30" width="40" height="3.5" rx="1" fill="#0f172a"/>
+                                                    <line x1="26" y1="38" x2="46" y2="38" stroke="#1e3a8a" stroke-width="1.5"/>
+                                                    <rect x="22" y="44" width="28" height="3.5" rx="1" fill="#334155"/>
+                                                    <rect x="16" y="52" width="40" height="2.5" rx="1" fill="#94a3b8"/>
+                                                    <line x1="12" y1="62" x2="60" y2="62" stroke="#e2e8f0" stroke-width="0.8"/>
+                                                    <rect x="12" y="67" width="22" height="15" rx="1" fill="#f8fafc"/>
+                                                    <rect x="38" y="67" width="22" height="15" rx="1" fill="#f8fafc"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Minimal</span>
+                                        </button>
+                                        <button type="button" class="tpl-btn" data-tpl="geometric" title="Tech Geometric">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <polygon points="0,0 72,0 72,22 0,32" fill="#1e3a8a"/>
+                                                    <polygon points="48,98 72,74 72,98" fill="#dbeafe"/>
+                                                    <circle cx="18" cy="15" r="5.5" fill="#ffffff" fill-opacity="0.9"/>
+                                                    <rect x="28" y="12" width="34" height="3.5" rx="1" fill="#ffffff"/>
+                                                    <rect x="24" y="38" width="24" height="4" rx="2" fill="#1e3a8a"/>
+                                                    <rect x="12" y="47" width="48" height="7" rx="1.5" fill="#f8fafc" stroke="#1e3a8a" stroke-width="0.8"/>
+                                                    <rect x="12" y="61" width="22" height="16" rx="2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+                                                    <rect x="38" y="61" width="22" height="16" rx="2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Geometric</span>
+                                        </button>
+                                        <button type="button" class="tpl-btn" data-tpl="corporate" title="Corporate Pro">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <rect x="0" y="0" width="72" height="4" fill="#1e3a8a"/>
+                                                    <rect x="10" y="11" width="34" height="4" rx="1" fill="#1e3a8a"/>
+                                                    <rect x="10" y="17" width="24" height="2" rx="1" fill="#64748b"/>
+                                                    <circle cx="56" cy="15" r="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="0.8"/>
+                                                    <line x1="10" y1="26" x2="62" y2="26" stroke="#e2e8f0" stroke-width="1"/>
+                                                    <rect x="10" y="31" width="52" height="6" rx="1" fill="#f1f5f9"/>
+                                                    <rect x="10" y="41" width="46" height="4" rx="1" fill="#1e293b"/>
+                                                    <rect x="10" y="54" width="52" height="25" rx="1" stroke="#cbd5e1" stroke-width="0.8"/>
+                                                    <rect x="10" y="54" width="52" height="6" fill="#1e3a8a"/>
+                                                    <line x1="36" y1="54" x2="36" y2="79" stroke="#cbd5e1" stroke-width="0.8"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Corporate</span>
+                                        </button>
+                                        <button type="button" class="tpl-btn" data-tpl="crest" title="Ivy Classic">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <rect x="4" y="4" width="64" height="90" stroke="#1e3a8a" stroke-width="1.2"/>
+                                                    <rect x="7" y="7" width="58" height="84" stroke="#1e3a8a" stroke-width="0.5"/>
+                                                    <circle cx="36" cy="22" r="7" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1"/>
+                                                    <rect x="14" y="33" width="44" height="4" rx="1" fill="#1e3a8a"/>
+                                                    <rect x="20" y="42" width="32" height="4.5" rx="1" fill="#0f172a"/>
+                                                    <rect x="18" y="50" width="36" height="2.5" rx="1" fill="#64748b"/>
+                                                    <line x1="16" y1="58" x2="56" y2="58" stroke="#1e3a8a" stroke-width="0.7" stroke-dasharray="2 2"/>
+                                                    <rect x="12" y="64" width="22" height="16" rx="1" fill="#f8fafc"/>
+                                                    <rect x="38" y="64" width="22" height="16" rx="1" fill="#f8fafc"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Classic</span>
+                                        </button>
+                                        <button type="button" class="tpl-btn" data-tpl="wave" title="Modern Wave">
+                                            <span class="tpl-thumb">
+                                                <svg viewBox="0 0 72 98" fill="none">
+                                                    <path d="M0 0H72V25C54 33 18 19 0 28V0Z" fill="#1e3a8a"/>
+                                                    <circle cx="36" cy="14" r="6" fill="#ffffff"/>
+                                                    <rect x="22" y="34" width="28" height="4" rx="2" fill="#dbeafe"/>
+                                                    <rect x="12" y="43" width="48" height="10" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+                                                    <rect x="12" y="60" width="22" height="18" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+                                                    <rect x="38" y="60" width="22" height="18" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+                                                </svg>
+                                            </span>
+                                            <span class="tpl-label">Wave</span>
+                                        </button>
+                                    </div>
+                                    <button type="button" class="tpl-nav-arrow" id="tpl-next-btn" aria-label="Scroll templates right">&rsaquo;</button>
+                                </div>
+                                <div class="border-toggle-row">
+                                    <label class="switch-pill" for="inp-border">
+                                        <input type="checkbox" id="inp-border" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                    <label for="inp-border" class="border-toggle-label">Border</label>
+                                </div>
                             </div>
 
                             <!-- Theme Color & Font -->
-                            <h3 class="form-section-title">🖌️ Style</h3>
+                            <h3 class="form-section-title">Style</h3>
                             <div class="input-grid">
                                 <div>
                                     <label class="form-label">Theme Color</label>
@@ -2163,9 +2457,9 @@
     </footer>
     </div>
     
-    <script src="../js/layout.js?v=80.0"></script>
-    <script src="../js/bd-universities.js?v=80.0"></script>
-    <script src="../js/tools/assignment-cover.js?v=80.0"></script>
+    <script src="../js/layout.js?v=81.0"></script>
+    <script src="../js/bd-universities.js?v=81.0"></script>
+    <script src="../js/tools/assignment-cover.js?v=81.0"></script>
 </body>
 </html>
 

@@ -3,6 +3,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // ── Inputs ────────────────────────────────────────────────────────
     const inpColor  = document.getElementById("inp-color");
     const inpFont   = document.getElementById("inp-font");
+    const inpBorder = document.getElementById("inp-border");
+    const tplPicker = document.getElementById("template-picker");
+    const tplPrevBtn = document.getElementById("tpl-prev-btn");
+    const tplNextBtn = document.getElementById("tpl-next-btn");
     const inpUni    = document.getElementById("inp-uni");
     const inpTopic  = document.getElementById("inp-topic");
     const inpCourseTitle = document.getElementById("inp-course-title");
@@ -627,14 +631,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const color = inpColor.value;
         const font  = inpFont.value;
 
-        // Set class
-        preview.className = `tpl-${currentTemplate}`;
+        // Set class & outer border state
+        const showBorder = inpBorder ? inpBorder.checked : true;
+        preview.className = `tpl-${currentTemplate} ${showBorder ? 'force-border' : 'no-border'}`;
         // Set CSS variable for theme color
         preview.style.setProperty("--t", color);
         preview.style.fontFamily = font;
 
         // Render HTML
         preview.innerHTML = templates[currentTemplate](d);
+    }
+
+    if (tplPrevBtn && tplPicker) {
+        tplPrevBtn.addEventListener("click", () => tplPicker.scrollBy({ left: -210, behavior: "smooth" }));
+    }
+    if (tplNextBtn && tplPicker) {
+        tplNextBtn.addEventListener("click", () => tplPicker.scrollBy({ left: 210, behavior: "smooth" }));
+    }
+    if (inpBorder) {
+        inpBorder.addEventListener("change", render);
     }
 
     // ── Template Buttons ──────────────────────────────────────────────

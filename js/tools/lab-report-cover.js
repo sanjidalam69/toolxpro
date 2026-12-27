@@ -3,6 +3,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // ── Input DOM Elements ─────────────────────────────────────────────
     const inpColor          = document.getElementById("inp-color");
     const inpFont           = document.getElementById("inp-font");
+    const inpBorder         = document.getElementById("inp-border");
+    const tplPicker         = document.getElementById("template-picker");
+    const tplPrevBtn        = document.getElementById("tpl-prev-btn");
+    const tplNextBtn        = document.getElementById("tpl-next-btn");
     const inpUniName        = document.getElementById("inp-uni-name");
     const inpDeptName       = document.getElementById("inp-dept-name");
     const inpLogoFile       = document.getElementById("inp-logo-file");
@@ -289,6 +293,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnResetLogo) btnResetLogo.addEventListener("click", resetLogoHandler);
     if (btnResetLogoAction) btnResetLogoAction.addEventListener("click", resetLogoHandler);
+
+    if (tplPrevBtn && tplPicker) {
+        tplPrevBtn.addEventListener("click", () => tplPicker.scrollBy({ left: -210, behavior: "smooth" }));
+    }
+    if (tplNextBtn && tplPicker) {
+        tplNextBtn.addEventListener("click", () => tplPicker.scrollBy({ left: 210, behavior: "smooth" }));
+    }
+    if (inpBorder) {
+        inpBorder.addEventListener("change", renderPreview);
+    }
 
     // ── Template Picker Handlers ───────────────────────────────────────
     const tplBtns = document.querySelectorAll(".tpl-btn");
@@ -1080,6 +1094,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderPreview() {
         if (!preview) return;
         const data = getData();
+        const showBorder = inpBorder ? inpBorder.checked : true;
+        preview.classList.toggle("no-border", !showBorder);
+        preview.classList.toggle("force-border", showBorder && !["eng-border", "formal-crest", "monochrome-print", "circuit-dark"].includes(currentTemplate));
         const renderer = TEMPLATES[currentTemplate] || TEMPLATES["eng-border"];
         preview.innerHTML = renderer(data);
     }
