@@ -1,9 +1,9 @@
-// ToolX Pro Service Worker (PWA Engine v80.0)
-const CACHE_NAME = 'toolxpro-pwa-v80';
+// ToolX Pro Service Worker (PWA Engine v82.0)
+const CACHE_NAME = 'toolxpro-pwa-v82';
 const STATIC_ASSETS = [
     '/',
     '/css/style.css?v=80.0',
-    '/js/layout.js?v=80.0',
+    '/js/layout.js?v=82.0',
     '/js/main.js?v=80.0',
     '/site.webmanifest',
     '/images/icon-512.png',

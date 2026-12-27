@@ -103,7 +103,6 @@ function initLayout() {
     
     if (isToolPage) {
         injectSidebar(toolsPrefix);
-        injectPrivacyTrustBadge(privacyPath);
         injectRelatedTools(toolsPrefix, homePath);
     }
     
