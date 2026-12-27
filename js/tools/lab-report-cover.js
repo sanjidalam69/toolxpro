@@ -523,8 +523,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const secHtml = d.groupSec ? d.groupSec.html : "";
             return `
                 <div>
-                    <div style="font-size:14px; font-weight:800; color:${accentColor}; text-transform:uppercase; margin-bottom:6px; letter-spacing:0.5px;">
-                        👥 Submitted By:
+                    <div style="font-size:13px; font-weight:800; color:${accentColor}; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">
+                        Submitted By
                     </div>
                     <div style="font-size:13px; font-weight:600; color:#334155; margin-bottom:8px;">
                         <span style="font-weight:700; color:#1e293b;">Section:</span> <span>${secHtml}</span>
@@ -553,8 +553,8 @@ document.addEventListener("DOMContentLoaded", () => {
         // Individual Mode
         return `
             <div>
-                <div style="font-size:14px; font-weight:800; color:${accentColor}; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">
-                    👤 Submitted By:
+                <div style="font-size:13px; font-weight:800; color:${accentColor}; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">
+                    Submitted By
                 </div>
                 ${fieldRow("Student Name", d.studentName || { html: "" })}
                 ${fieldRow("Student ID", d.studentId || { html: "" })}
@@ -568,187 +568,178 @@ document.addEventListener("DOMContentLoaded", () => {
         return "";
     }
 
-    // ── 10 Template Renderers (Clean & Spacious Without Rubric) ────────
+    // ── 10 Minimalist Template Renderers ───────────────────────────────
 
     const TEMPLATES = {
 
-        // 1. Engineering Border
+        // 1. Classic Engineering Frame
         "eng-border": (d) => `
-            <div class="tpl-eng-border" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; padding:45px 55px;">
-                <div class="inner-border" style="border-color:${d.color};"></div>
-                
+            <div class="tpl-eng-border" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; padding:52px 60px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div class="inner-border" style="border-color:${d.color}; border-width:1.5px;"></div>
+
                 <!-- Top University Header -->
-                <div style="text-align:center; position:relative; z-index:2; margin-top:10px;">
-                    <img src="${d.logo}" alt="University Logo" style="max-height:95px; max-width:160px; object-fit:contain; margin-bottom:10px;">
-                    <div style="font-size:24px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:${d.color}; line-height:1.25;">${d.uni.html}</div>
-                    <div style="font-size:15px; font-weight:600; color:#334155; margin-top:5px;">${d.dept.html}</div>
+                <div style="text-align:center; position:relative; z-index:2; margin-top:8px;">
+                    <img src="${d.logo}" alt="University Logo" style="max-height:90px; max-width:140px; object-fit:contain; margin-bottom:12px;">
+                    <div style="font-size:23px; font-weight:800; text-transform:uppercase; letter-spacing:1.2px; color:${d.color}; line-height:1.25;">${d.uni.html}</div>
+                    <div style="font-size:14.5px; font-weight:600; color:#475569; margin-top:4px;">${d.dept.html}</div>
                 </div>
 
                 <!-- Main Lab Report Badge & Course -->
-                <div style="text-align:center; position:relative; z-index:2; margin:22px 0 16px;">
-                    <div style="display:inline-block; border:2.5px solid ${d.color}; background:${d.color}; color:#ffffff; padding:6px 32px; font-size:18px; font-weight:800; letter-spacing:3px;  border-radius:4px;">
+                <div style="text-align:center; position:relative; z-index:2; margin:16px 0;">
+                    <div style="display:inline-block; border:1.5px solid ${d.color}; background:${d.color}10; color:${d.color}; padding:7px 34px; font-size:16px; font-weight:800; letter-spacing:3.5px; text-transform:uppercase; border-radius:6px;">
                         Lab Report
                     </div>
-                    <div style="margin-top:14px; font-size:17px; font-weight:700; color:#1e293b;">
-                        <span>Course Title: </span><span>${d.courseTitle.html}</span>
+                    <div style="margin-top:16px; font-size:17px; font-weight:700; color:#0f172a;">
+                        <span>${d.courseTitle.html}</span>
                     </div>
-                    <div style="margin-top:4px; font-size:15px; font-weight:700; color:${d.color};">
+                    <div style="margin-top:4px; font-size:14.5px; font-weight:700; color:${d.color};">
                         <span>Course Code: </span><span>${d.courseCode.html}</span>
                     </div>
                 </div>
 
                 <!-- Experiment Details Box -->
-                <div style="border:1.5px solid ${d.color}; border-radius:6px; padding:14px 22px; background:#f8fafc; position:relative; z-index:2; margin:10px 0;">
-                    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; border-bottom:1px dashed #cbd5e1; padding-bottom:5px;">
-                        <div style="font-size:15px; font-weight:800; color:${d.color};">
-                            <span>Experiment No.: </span><span>${d.expNo.html}</span>
+                <div style="border:1px solid #cbd5e1; border-left:3.5px solid ${d.color}; border-radius:6px; padding:16px 22px; background:#f8fafc; position:relative; z-index:2; margin:8px 0;">
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+                        <div style="font-size:14.5px; font-weight:800; color:${d.color};">
+                            <span>Experiment No. ${d.expNo.html}</span>
                         </div>
-                        <div style="font-size:13px; font-weight:600; color:#475569;">
-                            <span>Date of Performance: </span><span>${d.datePerform.html}</span>
+                        <div style="font-size:13px; font-weight:600; color:#64748b;">
+                            <span>Performed: </span><span>${d.datePerform.html}</span>
                         </div>
                     </div>
                     <div style="margin-top:6px;">
-                        <span style="font-weight:700; font-size:14.5px; color:#1e293b;">Experiment Name: </span>
-                        <span style="font-size:14.5px; font-weight:600; color:#0f172a; line-height:1.4;">${d.expName.html}</span>
+                        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#64748b; margin-bottom:3px;">Experiment Title</div>
+                        <div style="font-size:15px; font-weight:700; color:#0f172a; line-height:1.45;">${d.expName.html}</div>
                     </div>
-                    <div style="margin-top:6px; font-size:13px; font-weight:600; color:#475569; text-align:right;">
+                    <div style="margin-top:10px; font-size:13px; font-weight:600; color:#475569; text-align:right;">
                         <span>Date of Submission: </span><span>${d.dateSubmit.html}</span>
                     </div>
                 </div>
 
                 <!-- Two-Column Submitted By / Submitted To -->
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; position:relative; z-index:2; margin:16px 0;">
-                    <!-- Student Col -->
-                    <div style="border-left:3px solid ${d.color}; padding-left:14px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; position:relative; z-index:2; margin:12px 0;">
+                    <div>
                         ${renderSubmittedBy(d, d.color)}
                     </div>
-
-                    <!-- Faculty Col -->
-                    <div style="border-left:3px solid #64748b; padding-left:14px;">
-                        <div style="font-size:14px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.5px;">👨‍🏫 Submitted To:</div>
+                    <div>
+                        <div style="font-size:13px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Submitted To</div>
                         ${fieldRow("Faculty Name", d.teacherName)}
                         ${fieldRow("Designation", d.teacherDesig)}
                         ${fieldRow("Department", d.teacherDept)}
                     </div>
                 </div>
 
-                <!-- Bottom Signature Line -->
-                <div style="position:relative; z-index:2;">
-                    ${renderSignatureLine(d)}
-                </div>
+                <div style="position:relative; z-index:2;">${renderSignatureLine(d)}</div>
             </div>`,
 
         // 2. Modern Tech
         "modern-tech": (d) => `
-            <div class="tpl-modern-tech" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border-top-color:${d.color}; border-bottom-color:${d.color}; padding:45px 55px;">
+            <div class="tpl-modern-tech" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border-top:6px solid ${d.color}; border-bottom:6px solid ${d.color}; padding:48px 56px; display:flex; flex-direction:column; justify-content:space-between;">
                 
                 <!-- Top Header -->
-                <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:16px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e2e8f0; padding-bottom:18px;">
                     <div style="flex:1; padding-right:16px;">
-                        <div style="font-size:22px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:0.5px;">${d.uni.html}</div>
-                        <div style="font-size:14.5px; font-weight:600; color:#475569; margin-top:3px;">${d.dept.html}</div>
+                        <div style="font-size:21px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:0.6px; line-height:1.25;">${d.uni.html}</div>
+                        <div style="font-size:14px; font-weight:600; color:#64748b; margin-top:4px;">${d.dept.html}</div>
                     </div>
-                    <img src="${d.logo}" alt="Logo" style="max-height:85px; max-width:140px; object-fit:contain;">
+                    <img src="${d.logo}" alt="Logo" style="max-height:80px; max-width:130px; object-fit:contain;">
                 </div>
 
-                <!-- Lab Report Banner -->
-                <div style="margin:20px 0 16px; background:linear-gradient(90deg, ${d.color}, #334155); color:#ffffff; padding:12px 24px; border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
+                <!-- Minimalist Accent Strip -->
+                <div style="margin:14px 0; background:${d.color}0f; border:1px solid ${d.color}33; border-left:4px solid ${d.color}; color:#0f172a; padding:14px 22px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
                     <div>
-                        <div style="font-size:18px; font-weight:800; letter-spacing:2px; text-transform:uppercase;">LAB REPORT</div>
-                        <div style="font-size:14px; opacity:0.9; margin-top:2px;">${d.courseTitle.html} (${d.courseCode.html})</div>
+                        <div style="font-size:16px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase; color:${d.color};">Lab Report</div>
+                        <div style="font-size:14px; font-weight:600; color:#334155; margin-top:3px;">${d.courseTitle.html} (${d.courseCode.html})</div>
                     </div>
-                    <div style="background:rgba(255,255,255,0.2); padding:4px 12px; border-radius:4px; font-size:14px; font-weight:800;">
-                        EXP #${d.expNo.html}
+                    <div style="background:${d.color}; color:#ffffff; padding:5px 14px; border-radius:999px; font-size:13px; font-weight:800;">
+                        EXP ${d.expNo.html}
                     </div>
                 </div>
 
                 <!-- Experiment Info -->
-                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:16px 22px; margin:10px 0;">
-                    <div style="font-size:13.5px; font-weight:700; color:#475569; text-transform:uppercase;">Experiment Title</div>
-                    <div style="font-size:16px; font-weight:700; color:#0f172a; margin:4px 0 12px; line-height:1.4;">${d.expName.html}</div>
-                    <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; color:#475569; border-top:1px dashed #cbd5e1; padding-top:6px;">
-                        <span>📅 Performed: ${d.datePerform.html}</span>
-                        <span>🚀 Submitted: ${d.dateSubmit.html}</span>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:18px 22px; margin:8px 0;">
+                    <div style="font-size:12px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:1px;">Experiment Title</div>
+                    <div style="font-size:16px; font-weight:700; color:#0f172a; margin:5px 0 14px; line-height:1.45;">${d.expName.html}</div>
+                    <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; color:#475569; border-top:1px solid #e2e8f0; padding-top:8px;">
+                        <span>Performed: ${d.datePerform.html}</span>
+                        <span>Submitted: ${d.dateSubmit.html}</span>
                     </div>
                 </div>
 
                 <!-- Info Grid -->
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:16px 0;">
-                    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:12px 0;">
+                    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:16px 18px;">
                         ${renderSubmittedBy(d, d.color)}
                     </div>
-
-                    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-                        <div style="font-size:14px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">👨‍🏫 Faculty Details</div>
+                    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:16px 18px;">
+                        <div style="font-size:13px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Submitted To</div>
                         ${fieldRow("Name", d.teacherName)}
                         ${fieldRow("Designation", d.teacherDesig)}
                         ${fieldRow("Department", d.teacherDept)}
                     </div>
                 </div>
 
-                <div>
-                    ${renderSignatureLine(d)}
-                </div>
+                <div>${renderSignatureLine(d)}</div>
             </div>`,
 
         // 3. Scientific Matrix
         "lab-matrix": (d) => `
-            <div class="tpl-lab-matrix" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; padding:45px 55px;">
+            <div class="tpl-lab-matrix" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; padding:48px 56px; display:flex; flex-direction:column; justify-content:space-between;">
                 
-                <!-- University Title Box -->
-                <div style="text-align:center; border:2px solid #334155; padding:14px; background:#f8fafc;">
-                    <img src="${d.logo}" alt="Logo" style="max-height:85px; max-width:140px; object-fit:contain; margin-bottom:6px;">
-                    <div style="font-size:22px; font-weight:900; text-transform:uppercase; color:${d.color}; letter-spacing:1px;">${d.uni.html}</div>
-                    <div style="font-size:14.5px; font-weight:700; color:#475569; margin-top:3px;">${d.dept.html}</div>
+                <!-- Clean Framed Header -->
+                <div style="text-align:center; border:1.5px solid #cbd5e1; border-top:4px solid ${d.color}; border-radius:6px; padding:18px; background:#f8fafc;">
+                    <img src="${d.logo}" alt="Logo" style="max-height:78px; max-width:130px; object-fit:contain; margin-bottom:8px;">
+                    <div style="font-size:21px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:0.8px;">${d.uni.html}</div>
+                    <div style="font-size:14px; font-weight:600; color:#475569; margin-top:3px;">${d.dept.html}</div>
                 </div>
 
                 <!-- Matrix Table for Experiment Info -->
-                <div style="margin:16px 0 12px; border:2px solid #334155; overflow:hidden;">
-                    <div style="background:${d.color}; color:#ffffff; font-size:15px; font-weight:800; text-align:center; padding:6px; letter-spacing:2px;">
-                        Lab Report Sheet
+                <div style="margin:14px 0; border:1.5px solid #cbd5e1; border-radius:6px; overflow:hidden;">
+                    <div style="background:${d.color}; color:#ffffff; font-size:14px; font-weight:800; text-align:center; padding:8px; letter-spacing:2.5px; text-transform:uppercase;">
+                        Lab Report
                     </div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #334155;">
-                        <div style="padding:8px 12px; border-right:1px solid #334155; font-size:14px;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #cbd5e1;">
+                        <div style="padding:10px 14px; border-right:1px solid #cbd5e1; font-size:14px;">
                             <strong>Course Title: </strong>${d.courseTitle.html}
                         </div>
-                        <div style="padding:8px 12px; font-size:14px;">
+                        <div style="padding:10px 14px; font-size:14px;">
                             <strong>Course Code: </strong>${d.courseCode.html}
                         </div>
                     </div>
-                    <div style="display:grid; grid-template-columns:140px 1fr; border-bottom:1px solid #334155;">
-                        <div style="padding:8px 12px; border-right:1px solid #334155; font-size:14px; font-weight:700; background:#f1f5f9;">
+                    <div style="display:grid; grid-template-columns:150px 1fr; border-bottom:1px solid #cbd5e1;">
+                        <div style="padding:10px 14px; border-right:1px solid #cbd5e1; font-size:13.5px; font-weight:700; background:#f8fafc; color:#475569;">
                             Experiment No.
                         </div>
-                        <div style="padding:8px 12px; font-size:14.5px; font-weight:700; color:${d.color};">
+                        <div style="padding:10px 14px; font-size:14.5px; font-weight:800; color:${d.color};">
                             ${d.expNo.html}
                         </div>
                     </div>
-                    <div style="display:grid; grid-template-columns:140px 1fr; border-bottom:1px solid #334155;">
-                        <div style="padding:8px 12px; border-right:1px solid #334155; font-size:14px; font-weight:700; background:#f1f5f9;">
+                    <div style="display:grid; grid-template-columns:150px 1fr; border-bottom:1px solid #cbd5e1;">
+                        <div style="padding:10px 14px; border-right:1px solid #cbd5e1; font-size:13.5px; font-weight:700; background:#f8fafc; color:#475569;">
                             Experiment Name
                         </div>
-                        <div style="padding:8px 12px; font-size:14.5px; font-weight:600;">
+                        <div style="padding:10px 14px; font-size:14.5px; font-weight:600; color:#0f172a;">
                             ${d.expName.html}
                         </div>
                     </div>
                     <div style="display:grid; grid-template-columns:1fr 1fr;">
-                        <div style="padding:8px 12px; border-right:1px solid #334155; font-size:13px;">
+                        <div style="padding:10px 14px; border-right:1px solid #cbd5e1; font-size:13px; color:#475569;">
                             <strong>Date Performed: </strong>${d.datePerform.html}
                         </div>
-                        <div style="padding:8px 12px; font-size:13px;">
+                        <div style="padding:10px 14px; font-size:13px; color:#475569;">
                             <strong>Date Submitted: </strong>${d.dateSubmit.html}
                         </div>
                     </div>
                 </div>
 
                 <!-- Matrix Columns for Submitted By & To -->
-                <div style="display:grid; grid-template-columns:1fr 1fr; border:2px solid #334155; margin:14px 0;">
-                    <div style="padding:14px; border-right:2px solid #334155;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; border:1.5px solid #cbd5e1; border-radius:6px; margin:8px 0;">
+                    <div style="padding:16px; border-right:1px solid #cbd5e1;">
                         ${renderSubmittedBy(d, d.color)}
                     </div>
-                    <div style="padding:14px;">
-                        <div style="font-size:14px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; border-bottom:1px solid #cbd5e1; padding-bottom:3px;">
-                            👨‍🏫 Submitted To (Faculty)
+                    <div style="padding:16px;">
+                        <div style="font-size:13px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">
+                            Submitted To
                         </div>
                         ${fieldRow("Name", d.teacherName)}
                         ${fieldRow("Designation", d.teacherDesig)}
@@ -756,337 +747,321 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
 
-                <div>
-                    ${renderSignatureLine(d)}
-                </div>
+                <div>${renderSignatureLine(d)}</div>
             </div>`,
 
         // 4. Formal Crest
         "formal-crest": (d) => `
-            <div class="tpl-formal-crest" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border-color:${d.color}; text-align:center; padding:45px 55px;">
+            <div class="tpl-formal-crest" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border:2px solid ${d.color}; text-align:center; padding:52px 60px; display:flex; flex-direction:column; justify-content:space-between;">
                 
                 <!-- University Crest & Names -->
-                <div style="margin-top:10px;">
-                    <img src="${d.logo}" alt="Logo" style="max-height:90px; max-width:145px; object-fit:contain; margin-bottom:8px;">
-                    <div style="font-size:24px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:1px; line-height:1.2;">${d.uni.html}</div>
-                    <div style="font-size:15px; font-weight:600; color:#475569; margin-top:4px;">${d.dept.html}</div>
-                    <div style="width:80px; height:2px; background:${d.color}; margin:14px auto 0;"></div>
+                <div style="margin-top:8px;">
+                    <img src="${d.logo}" alt="Logo" style="max-height:88px; max-width:140px; object-fit:contain; margin-bottom:10px;">
+                    <div style="font-size:23px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:1.2px; line-height:1.25;">${d.uni.html}</div>
+                    <div style="font-size:14.5px; font-weight:600; color:#64748b; margin-top:4px;">${d.dept.html}</div>
+                    <div style="width:64px; height:2px; background:${d.color}; margin:14px auto 0; opacity:0.6;"></div>
                 </div>
 
                 <!-- Document Header -->
-                <div style="margin:16px 0;">
-                    <div style="font-size:20px; font-weight:900; letter-spacing:3px; color:${d.color}; ">Lab Report</div>
-                    <div style="font-size:16px; font-weight:700; color:#1e293b; margin-top:4px;">
+                <div style="margin:12px 0;">
+                    <div style="font-size:19px; font-weight:800; letter-spacing:3.5px; text-transform:uppercase; color:${d.color};">Lab Report</div>
+                    <div style="font-size:16px; font-weight:700; color:#0f172a; margin-top:6px;">
                         ${d.courseTitle.html} (${d.courseCode.html})
                     </div>
                 </div>
 
                 <!-- Experiment Showcase -->
-                <div style="border-top:1px solid #cbd5e1; border-bottom:1px solid #cbd5e1; padding:14px 20px; margin:12px 0; background:#fcfcfc;">
-                    <div style="font-size:15px; font-weight:800; color:${d.color};">
-                        <span>Experiment No: </span><span>${d.expNo.html}</span>
+                <div style="border-top:1px solid #cbd5e1; border-bottom:1px solid #cbd5e1; padding:16px 20px; margin:8px 0; background:#f8fafc;">
+                    <div style="font-size:14.5px; font-weight:800; color:${d.color};">
+                        <span>Experiment No: ${d.expNo.html}</span>
                     </div>
-                    <div style="font-size:15px; font-weight:700; color:#0f172a; margin:6px 0; line-height:1.4;">
+                    <div style="font-size:15.5px; font-weight:700; color:#0f172a; margin:8px 0; line-height:1.4;">
                         ${d.expName.html}
                     </div>
-                    <div style="display:flex; justify-content:space-around; font-size:13px; font-weight:600; color:#475569; margin-top:6px;">
+                    <div style="display:flex; justify-content:space-around; font-size:13px; font-weight:600; color:#64748b; margin-top:8px;">
                         <span>Date Performed: ${d.datePerform.html}</span>
                         <span>Date Submitted: ${d.dateSubmit.html}</span>
                     </div>
                 </div>
 
                 <!-- Two Columns Details -->
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; text-align:left; margin:16px 0;">
-                    <div style="border-right:1px solid #e2e8f0; padding-right:16px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; text-align:left; margin:12px 0;">
+                    <div style="border-right:1px solid #e2e8f0; padding-right:18px;">
                         ${renderSubmittedBy(d, d.color)}
                     </div>
-                    <div style="padding-left:8px;">
-                        <div style="font-size:14px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; border-bottom:1px solid #334155; padding-bottom:3px;">👨‍🏫 Submitted To:</div>
+                    <div>
+                        <div style="font-size:13px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Submitted To</div>
                         ${fieldRow("Name", d.teacherName)}
                         ${fieldRow("Designation", d.teacherDesig)}
                         ${fieldRow("Department", d.teacherDept)}
                     </div>
                 </div>
 
-                <div>
-                    ${renderSignatureLine(d)}
-                </div>
+                <div>${renderSignatureLine(d)}</div>
             </div>`,
 
         // 5. Emerald Bio-Lab
         "emerald-bio": (d) => `
-            <div class="tpl-emerald-bio" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border-left-color:${d.color}; border-right-color:${d.color}; padding:45px 55px;">
+            <div class="tpl-emerald-bio" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border-left:8px solid ${d.color}; padding:50px 58px; display:flex; flex-direction:column; justify-content:space-between;">
                 
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px; padding-bottom:14px; border-bottom:2px solid ${d.color};">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:16px; border-bottom:1.5px solid #e2e8f0;">
                     <div>
-                        <div style="font-size:22px; font-weight:800; text-transform:uppercase; color:${d.color};">${d.uni.html}</div>
-                        <div style="font-size:14px; font-weight:600; color:#475569; margin-top:3px;">${d.dept.html}</div>
+                        <div style="font-size:21px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:0.6px;">${d.uni.html}</div>
+                        <div style="font-size:14px; font-weight:600; color:#64748b; margin-top:3px;">${d.dept.html}</div>
                     </div>
-                    <img src="${d.logo}" alt="Logo" style="max-height:85px; max-width:140px; object-fit:contain;">
+                    <img src="${d.logo}" alt="Logo" style="max-height:80px; max-width:130px; object-fit:contain;">
                 </div>
 
-                <div style="margin:16px 0 12px;">
-                    <div style="font-size:13px; font-weight:800; color:${d.color};  letter-spacing:2px;">PRACTICAL Lab Report</div>
-                    <div style="font-size:20px; font-weight:800; color:#0f172a; margin-top:3px;">${d.courseTitle.html}</div>
-                    <div style="font-size:14.5px; font-weight:700; color:${d.color};">Course Code: ${d.courseCode.html}</div>
+                <div style="margin:12px 0;">
+                    <div style="font-size:12px; font-weight:800; color:${d.color}; letter-spacing:2.5px; text-transform:uppercase;">Practical Lab Report</div>
+                    <div style="font-size:20px; font-weight:800; color:#0f172a; margin-top:4px;">${d.courseTitle.html}</div>
+                    <div style="font-size:14px; font-weight:700; color:${d.color}; margin-top:2px;">Course Code: ${d.courseCode.html}</div>
                 </div>
 
-                <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; padding:14px 20px; margin-bottom:12px;">
-                    <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid #bbf7d0; padding-bottom:4px;">
-                        <span style="font-size:15px; font-weight:800; color:${d.color};">EXPERIMENT #${d.expNo.html}</span>
-                        <span style="font-size:13px; font-weight:600; color:#166534;">Performance Date: ${d.datePerform.html}</span>
+                <div style="background:${d.color}0c; border:1px solid ${d.color}30; border-radius:8px; padding:16px 20px; margin:8px 0;">
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid ${d.color}25; padding-bottom:6px;">
+                        <span style="font-size:14.5px; font-weight:800; color:${d.color};">EXPERIMENT #${d.expNo.html}</span>
+                        <span style="font-size:13px; font-weight:600; color:#475569;">Performed: ${d.datePerform.html}</span>
                     </div>
-                    <div style="font-size:15px; font-weight:700; color:#0f172a; margin:6px 0;">${d.expName.html}</div>
-                    <div style="font-size:12.5px; font-weight:600; color:#166534; text-align:right;">Submission Date: ${d.dateSubmit.html}</div>
+                    <div style="font-size:15.5px; font-weight:700; color:#0f172a; margin:8px 0; line-height:1.4;">${d.expName.html}</div>
+                    <div style="font-size:12.5px; font-weight:600; color:#475569; text-align:right;">Submitted: ${d.dateSubmit.html}</div>
                 </div>
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:16px 0;">
-                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:14px 16px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:12px 0;">
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:16px;">
                         ${renderSubmittedBy(d, d.color)}
                     </div>
-                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:14px 16px;">
-                        <div style="font-size:14px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px;">👨‍🏫 Evaluator Details</div>
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:16px;">
+                        <div style="font-size:13px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Submitted To</div>
                         ${fieldRow("Name", d.teacherName)}
                         ${fieldRow("Designation", d.teacherDesig)}
                         ${fieldRow("Department", d.teacherDept)}
                     </div>
                 </div>
 
-                <div>
-                    ${renderSignatureLine(d)}
-                </div>
+                <div>${renderSignatureLine(d)}</div>
             </div>`,
 
         // 6. Ink-Saver Monochrome Print (B&W)
         "monochrome-print": (d) => `
-            <div class="tpl-monochrome-print" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#000000; position:relative; background:#ffffff; padding:45px 55px;">
-                <div class="inner-line"></div>
+            <div class="tpl-monochrome-print" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; padding:52px 60px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div class="inner-line" style="border:1.5px solid #1e293b;"></div>
 
                 <div style="text-align:center; position:relative; z-index:2; margin-top:8px;">
-                    <img src="${d.logo}" alt="Logo" style="max-height:85px; max-width:140px; object-fit:contain; filter:grayscale(100%); margin-bottom:6px;">
-                    <div style="font-size:23px; font-weight:900; text-transform:uppercase; letter-spacing:1px; line-height:1.2;">${d.uni.html}</div>
-                    <div style="font-size:14.5px; font-weight:700; margin-top:4px;">${d.dept.html}</div>
+                    <img src="${d.logo}" alt="Logo" style="max-height:82px; max-width:130px; object-fit:contain; filter:grayscale(100%); margin-bottom:8px;">
+                    <div style="font-size:22px; font-weight:800; text-transform:uppercase; letter-spacing:1px; line-height:1.25;">${d.uni.html}</div>
+                    <div style="font-size:14px; font-weight:600; color:#475569; margin-top:4px;">${d.dept.html}</div>
                 </div>
 
-                <div style="text-align:center; position:relative; z-index:2; margin:16px 0 12px;">
-                    <div style="display:inline-block; border:2px solid #000000; padding:4px 24px; font-size:16px; font-weight:900; letter-spacing:3px; ">
+                <div style="text-align:center; position:relative; z-index:2; margin:14px 0;">
+                    <div style="display:inline-block; border:1.5px solid #0f172a; padding:6px 28px; font-size:15.5px; font-weight:800; letter-spacing:3px; text-transform:uppercase;">
                         Lab Report
                     </div>
-                    <div style="margin-top:10px; font-size:15px; font-weight:800;">
-                        <span>Course: </span><span>${d.courseTitle.html}</span> (${d.courseCode.html})
+                    <div style="margin-top:12px; font-size:15.5px; font-weight:700;">
+                        <span>${d.courseTitle.html}</span> (${d.courseCode.html})
                     </div>
                 </div>
 
-                <div style="border:1.5px solid #000000; padding:12px 18px; position:relative; z-index:2; margin:12px 0;">
-                    <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800; border-bottom:1px solid #000000; padding-bottom:4px;">
+                <div style="border:1px solid #1e293b; padding:14px 20px; position:relative; z-index:2; margin:10px 0;">
+                    <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:800; border-bottom:1px solid #cbd5e1; padding-bottom:6px;">
                         <span>EXPERIMENT NO: ${d.expNo.html}</span>
-                        <span>DATE: ${d.datePerform.html}</span>
+                        <span>PERFORMED: ${d.datePerform.html}</span>
                     </div>
-                    <div style="margin:8px 0; font-size:15px; font-weight:700;">
-                        <span>Experiment Name: </span><span>${d.expName.html}</span>
+                    <div style="margin:8px 0; font-size:15px; font-weight:700; line-height:1.4;">
+                        ${d.expName.html}
                     </div>
-                    <div style="font-size:13px; font-weight:700; text-align:right;">
-                        <span>Date of Submission: ${d.dateSubmit.html}</span>
+                    <div style="font-size:13px; font-weight:600; color:#475569; text-align:right;">
+                        Submitted: ${d.dateSubmit.html}
                     </div>
                 </div>
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; position:relative; z-index:2; margin:16px 0;">
-                    <div style="border:1px solid #000000; padding:12px 14px;">
-                        ${renderSubmittedBy(d, "#000000")}
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; position:relative; z-index:2; margin:12px 0;">
+                    <div style="border:1px solid #cbd5e1; padding:14px 16px;">
+                        ${renderSubmittedBy(d, "#0f172a")}
                     </div>
-                    <div style="border:1px solid #000000; padding:12px 14px;">
-                        <div style="font-size:14px; font-weight:900; text-transform:uppercase; margin-bottom:8px; border-bottom:1px solid #000000; padding-bottom:3px;">👨‍🏫 Submitted To:</div>
+                    <div style="border:1px solid #cbd5e1; padding:14px 16px;">
+                        <div style="font-size:13px; font-weight:800; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #cbd5e1; padding-bottom:4px;">Submitted To</div>
                         ${fieldRow("Name", d.teacherName)}
                         ${fieldRow("Designation", d.teacherDesig)}
                         ${fieldRow("Department", d.teacherDept)}
                     </div>
                 </div>
 
-                <div style="position:relative; z-index:2;">
-                    ${renderSignatureLine(d)}
-                </div>
+                <div style="position:relative; z-index:2;">${renderSignatureLine(d)}</div>
             </div>`,
 
         // 7. Executive Navy
         "executive-navy": (d) => `
-            <div class="tpl-executive-navy" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff;">
+            <div class="tpl-executive-navy" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; display:flex; flex-direction:column;">
                 
-                <!-- Full Navy Header -->
-                <div style="background:${d.color}; color:#ffffff; padding:28px 45px; text-align:center;">
-                    <img src="${d.logo}" alt="Logo" style="max-height:80px; max-width:140px; object-fit:contain; margin-bottom:8px; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));">
-                    <div style="font-size:23px; font-weight:800; text-transform:uppercase; letter-spacing:1px; line-height:1.2;">${d.uni.html}</div>
+                <!-- Clean Executive Header -->
+                <div style="background:${d.color}; color:#ffffff; padding:30px 50px; text-align:center;">
+                    <img src="${d.logo}" alt="Logo" style="max-height:76px; max-width:130px; object-fit:contain; margin-bottom:10px; background:rgba(255,255,255,0.95); border-radius:10px; padding:6px;">
+                    <div style="font-size:22px; font-weight:800; text-transform:uppercase; letter-spacing:1px; line-height:1.25;">${d.uni.html}</div>
                     <div style="font-size:14px; opacity:0.9; margin-top:4px;">${d.dept.html}</div>
                 </div>
 
-                <div style="padding:28px 48px; display:flex; flex-direction:column; justify-content:space-between; flex:1;">
+                <div style="padding:34px 56px; display:flex; flex-direction:column; justify-content:space-between; flex:1;">
                     <div style="text-align:center;">
-                        <div style="font-size:19px; font-weight:900; letter-spacing:3px; color:${d.color}; ">Lab Report</div>
-                        <div style="font-size:15.5px; font-weight:700; color:#334155; margin-top:4px;">
+                        <div style="font-size:18px; font-weight:800; letter-spacing:3.5px; text-transform:uppercase; color:${d.color};">Lab Report</div>
+                        <div style="font-size:15.5px; font-weight:700; color:#334155; margin-top:6px;">
                             ${d.courseTitle.html} (${d.courseCode.html})
                         </div>
                     </div>
 
-                    <div style="border:1px solid #cbd5e1; border-radius:6px; padding:14px 20px; background:#f8fafc; margin:16px 0;">
-                        <div style="display:flex; justify-content:space-between; font-size:14.5px; font-weight:800; color:${d.color}; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">
+                    <div style="border:1px solid #e2e8f0; border-radius:8px; padding:16px 22px; background:#f8fafc; margin:12px 0;">
+                        <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800; color:${d.color}; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
                             <span>Experiment No: ${d.expNo.html}</span>
-                            <span>Performance Date: ${d.datePerform.html}</span>
+                            <span>Performed: ${d.datePerform.html}</span>
                         </div>
-                        <div style="font-size:15px; font-weight:700; color:#0f172a; margin:6px 0;">
+                        <div style="font-size:15.5px; font-weight:700; color:#0f172a; margin:8px 0; line-height:1.4;">
                             ${d.expName.html}
                         </div>
                         <div style="font-size:13px; font-weight:600; color:#64748b; text-align:right;">
-                            Submission Date: ${d.dateSubmit.html}
+                            Submitted: ${d.dateSubmit.html}
                         </div>
                     </div>
 
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; margin:14px 0;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; margin:10px 0;">
                         <div style="border-left:3px solid ${d.color}; padding-left:14px;">
                             ${renderSubmittedBy(d, d.color)}
                         </div>
-                        <div style="border-left:3px solid #64748b; padding-left:14px;">
-                            <div style="font-size:14px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px;">👨‍🏫 Submitted To:</div>
+                        <div style="border-left:3px solid #cbd5e1; padding-left:14px;">
+                            <div style="font-size:13px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px;">Submitted To</div>
                             ${fieldRow("Name", d.teacherName)}
                             ${fieldRow("Designation", d.teacherDesig)}
                             ${fieldRow("Department", d.teacherDept)}
                         </div>
                     </div>
 
-                    <div>
-                        ${renderSignatureLine(d)}
-                    </div>
+                    <div>${renderSignatureLine(d)}</div>
                 </div>
             </div>`,
 
-        // 8. Circuit Cyber
+        // 8. Circuit Cyber (Clean Minimalist Tech Grid)
         "circuit-dark": (d) => `
-            <div class="tpl-circuit-dark" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border-color:${d.color}; padding:45px 55px;">
+            <div class="tpl-circuit-dark" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border:1.5px solid ${d.color}; padding:48px 56px; display:flex; flex-direction:column; justify-content:space-between;">
                 
-                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid ${d.color}; padding-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid ${d.color}; padding-bottom:16px;">
                     <div>
-                        <div style="font-size:21px; font-weight:900; text-transform:uppercase; color:${d.color};">${d.uni.html}</div>
-                        <div style="font-size:14px; font-weight:600; color:#475569;">${d.dept.html}</div>
+                        <div style="font-size:21px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:0.6px;">${d.uni.html}</div>
+                        <div style="font-size:14px; font-weight:600; color:#64748b; margin-top:3px;">${d.dept.html}</div>
                     </div>
-                    <img src="${d.logo}" alt="Logo" style="max-height:80px; max-width:130px; object-fit:contain;">
+                    <img src="${d.logo}" alt="Logo" style="max-height:78px; max-width:125px; object-fit:contain;">
                 </div>
 
-                <div style="margin:18px 0 12px; text-align:center;">
-                    <div style="display:inline-block; border:1px solid ${d.color}; background:#f0fdfa; color:${d.color}; font-size:15px; font-weight:800; letter-spacing:2px; padding:4px 20px; border-radius:4px; ">
+                <div style="margin:14px 0; text-align:center;">
+                    <div style="display:inline-block; border:1.5px solid ${d.color}; background:${d.color}10; color:${d.color}; font-size:14.5px; font-weight:800; letter-spacing:3px; padding:6px 24px; border-radius:999px; text-transform:uppercase;">
                         Lab Report
                     </div>
-                    <div style="font-size:17px; font-weight:800; margin-top:8px; color:#1e293b;">${d.courseTitle.html}</div>
-                    <div style="font-size:14px; font-weight:700; color:${d.color};">Code: ${d.courseCode.html}</div>
+                    <div style="font-size:17.5px; font-weight:800; margin-top:12px; color:#0f172a;">${d.courseTitle.html}</div>
+                    <div style="font-size:14px; font-weight:700; color:${d.color}; margin-top:2px;">Code: ${d.courseCode.html}</div>
                 </div>
 
-                <div style="border:1.5px solid ${d.color}; border-radius:6px; padding:14px 18px; background:#f8fafc; margin:14px 0;">
-                    <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800; color:${d.color};">
-                        <span>MODULE / EXP: #${d.expNo.html}</span>
+                <div style="border:1px solid ${d.color}40; border-radius:8px; padding:16px 20px; background:#f8fafc; margin:10px 0;">
+                    <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:800; color:${d.color};">
+                        <span>EXPERIMENT #${d.expNo.html}</span>
                         <span>PERFORMED: ${d.datePerform.html}</span>
                     </div>
-                    <div style="font-size:15px; font-weight:700; margin:6px 0; color:#0f172a;">${d.expName.html}</div>
+                    <div style="font-size:15.5px; font-weight:700; margin:8px 0; color:#0f172a; line-height:1.4;">${d.expName.html}</div>
                     <div style="font-size:12.5px; font-weight:600; color:#64748b; text-align:right;">SUBMITTED: ${d.dateSubmit.html}</div>
                 </div>
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:16px 0;">
-                    <div style="border-top:2px solid ${d.color}; padding-top:8px;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:12px 0;">
+                    <div style="border-top:2px solid ${d.color}; padding-top:10px;">
                         ${renderSubmittedBy(d, d.color)}
                     </div>
-                    <div style="border-top:2px solid #64748b; padding-top:8px;">
-                        <div style="font-size:14px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px;">👨‍🏫 INSTRUCTOR (FACULTY)</div>
+                    <div style="border-top:2px solid #cbd5e1; padding-top:10px;">
+                        <div style="font-size:13px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px;">Submitted To</div>
                         ${fieldRow("Name", d.teacherName)}
                         ${fieldRow("Designation", d.teacherDesig)}
                         ${fieldRow("Department", d.teacherDept)}
                     </div>
                 </div>
 
-                <div>
-                    ${renderSignatureLine(d)}
-                </div>
+                <div>${renderSignatureLine(d)}</div>
             </div>`,
 
         // 9. Clean Academic
         "clean-academic": (d) => `
-            <div class="tpl-clean-academic" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border:4px double ${d.color}; padding:45px 55px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="tpl-clean-academic" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; border:1.5px solid ${d.color}; padding:50px 58px; display:flex; flex-direction:column; justify-content:space-between;">
                 
-                <div style="text-align:center; border-bottom:2px solid ${d.color}; padding-bottom:14px;">
-                    <img src="${d.logo}" alt="Logo" style="max-height:85px; max-width:140px; object-fit:contain; margin-bottom:6px;">
-                    <div style="font-size:23px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:1px;">${d.uni.html}</div>
-                    <div style="font-size:14.5px; font-weight:600; color:#475569; margin-top:2px;">${d.dept.html}</div>
+                <div style="text-align:center; border-bottom:1.5px solid #e2e8f0; padding-bottom:16px;">
+                    <img src="${d.logo}" alt="Logo" style="max-height:82px; max-width:130px; object-fit:contain; margin-bottom:8px;">
+                    <div style="font-size:22px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:1px;">${d.uni.html}</div>
+                    <div style="font-size:14px; font-weight:600; color:#64748b; margin-top:3px;">${d.dept.html}</div>
                 </div>
 
-                <div style="text-align:center; margin:16px 0;">
-                    <div style="font-size:18px; font-weight:900; letter-spacing:3px; color:${d.color}; ">Lab Report</div>
-                    <div style="font-size:16px; font-weight:700; color:#1e293b; margin-top:4px;">
+                <div style="text-align:center; margin:14px 0;">
+                    <div style="font-size:18px; font-weight:800; letter-spacing:3.5px; text-transform:uppercase; color:${d.color};">Lab Report</div>
+                    <div style="font-size:16px; font-weight:700; color:#0f172a; margin-top:6px;">
                         ${d.courseTitle.html} (${d.courseCode.html})
                     </div>
                 </div>
 
-                <div style="border:1px solid #cbd5e1; border-radius:6px; padding:12px 18px; font-size:14px; background:#f8fafc; margin:10px 0;">
-                    <div style="font-size:14.5px; font-weight:800; color:${d.color}; margin-bottom:4px;">Experiment No: ${d.expNo.html}</div>
-                    <div style="font-size:15px; font-weight:700; color:#0f172a; margin:4px 0;">${d.expName.html}</div>
-                    <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:13px; color:#475569;">
+                <div style="border:1px solid #e2e8f0; border-radius:8px; padding:16px 20px; font-size:14px; background:#f8fafc; margin:10px 0;">
+                    <div style="font-size:14px; font-weight:800; color:${d.color}; margin-bottom:4px;">Experiment No: ${d.expNo.html}</div>
+                    <div style="font-size:15.5px; font-weight:700; color:#0f172a; margin:6px 0; line-height:1.4;">${d.expName.html}</div>
+                    <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:13px; color:#64748b;">
                         <span>Date Performed: ${d.datePerform.html}</span>
                         <span>Date Submitted: ${d.dateSubmit.html}</span>
                     </div>
                 </div>
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:14px 0;">
-                    <div style="border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; background:#ffffff;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:12px 0;">
+                    <div style="border:1px solid #e2e8f0; border-radius:8px; padding:14px 16px; background:#ffffff;">
                         ${renderSubmittedBy(d, d.color)}
                     </div>
-                    <div style="border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; background:#ffffff;">
-                        <div style="font-size:14px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px;">👨‍🏫 Submitted To</div>
+                    <div style="border:1px solid #e2e8f0; border-radius:8px; padding:14px 16px; background:#ffffff;">
+                        <div style="font-size:13px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Submitted To</div>
                         ${fieldRow("Name", d.teacherName)}
                         ${fieldRow("Designation", d.teacherDesig)}
                         ${fieldRow("Department", d.teacherDept)}
                     </div>
                 </div>
 
-                <div>
-                    ${renderSignatureLine(d)}
-                </div>
+                <div>${renderSignatureLine(d)}</div>
             </div>`,
 
         // 10. Minimalist Sharp
         "minimalist-sharp": (d) => `
-            <div class="tpl-minimalist-sharp" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; padding:45px 55px;">
+            <div class="tpl-minimalist-sharp" style="width:100%; height:100%; box-sizing:border-box; font-family:${d.font}; color:#0f172a; position:relative; background:#ffffff; padding:54px 62px; display:flex; flex-direction:column; justify-content:space-between;">
                 
-                <div style="display:flex; align-items:center; gap:20px; border-bottom:1px solid #cbd5e1; padding-bottom:16px;">
-                    <img src="${d.logo}" alt="Logo" style="max-height:85px; max-width:140px; object-fit:contain;">
+                <div style="display:flex; align-items:center; gap:20px; border-bottom:1px solid #e2e8f0; padding-bottom:18px;">
+                    <img src="${d.logo}" alt="Logo" style="max-height:80px; max-width:130px; object-fit:contain;">
                     <div>
-                        <div style="font-size:22px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:0.5px;">${d.uni.html}</div>
-                        <div style="font-size:14.5px; font-weight:600; color:#475569; margin-top:3px;">${d.dept.html}</div>
+                        <div style="font-size:21px; font-weight:800; text-transform:uppercase; color:${d.color}; letter-spacing:0.6px; line-height:1.25;">${d.uni.html}</div>
+                        <div style="font-size:14px; font-weight:600; color:#64748b; margin-top:4px;">${d.dept.html}</div>
                     </div>
                 </div>
 
-                <div style="margin:20px 0 14px;">
-                    <div style="font-size:13px; font-weight:800; letter-spacing:3px; color:${d.color}; ">Lab Report</div>
-                    <div style="font-size:20px; font-weight:800; color:#0f172a; margin:4px 0;">${d.courseTitle.html}</div>
-                    <div style="font-size:14.5px; font-weight:700; color:#64748b;">Course Code: ${d.courseCode.html}</div>
+                <div style="margin:16px 0;">
+                    <div style="font-size:12px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:${d.color};">Lab Report</div>
+                    <div style="font-size:21px; font-weight:800; color:#0f172a; margin:6px 0 4px;">${d.courseTitle.html}</div>
+                    <div style="font-size:14px; font-weight:700; color:#64748b;">Course Code: ${d.courseCode.html}</div>
                 </div>
 
-                <div style="border-left:3.5px solid ${d.color}; padding-left:16px; margin:16px 0;">
-                    <div style="font-size:15px; font-weight:800; color:${d.color};">Experiment #${d.expNo.html}</div>
-                    <div style="font-size:15.5px; font-weight:700; color:#0f172a; margin:4px 0;">${d.expName.html}</div>
+                <div style="border-left:3.5px solid ${d.color}; padding-left:18px; margin:12px 0;">
+                    <div style="font-size:14.5px; font-weight:800; color:${d.color};">Experiment #${d.expNo.html}</div>
+                    <div style="font-size:16px; font-weight:700; color:#0f172a; margin:5px 0; line-height:1.4;">${d.expName.html}</div>
                     <div style="font-size:13px; font-weight:600; color:#64748b;">
-                        Performed: ${d.datePerform.html} | Submitted: ${d.dateSubmit.html}
+                        Performed: ${d.datePerform.html}  •  Submitted: ${d.dateSubmit.html}
                     </div>
                 </div>
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; margin:18px 0;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; margin:14px 0;">
                     <div>
                         ${renderSubmittedBy(d, d.color)}
                     </div>
                     <div>
-                        <div style="font-size:14px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">👨‍🏫 Submitted To</div>
+                        <div style="font-size:13px; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:8px; letter-spacing:1px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Submitted To</div>
                         ${fieldRow("Name", d.teacherName)}
                         ${fieldRow("Designation", d.teacherDesig)}
                         ${fieldRow("Department", d.teacherDept)}
                     </div>
                 </div>
 
-                <div>
-                    ${renderSignatureLine(d)}
-                </div>
+                <div>${renderSignatureLine(d)}</div>
             </div>`
     };
 

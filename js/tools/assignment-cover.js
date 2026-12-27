@@ -382,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             ${submittedToFields(d, 't-field')}
                         </div>
                     </div>
-                    <div class="t-date">📅 Date of Submission: ${d.date}</div>
+                    <div class="t-date">Date of Submission: ${d.date}</div>
                 </div>
             </div>
         `,
@@ -466,7 +466,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ${submittedToFields(d, 't-field')}
                 </div>
             </div>
-            <div class="t-date">📅 Date of Submission: ${d.date}</div>
+            <div class="t-date">Date of Submission: ${d.date}</div>
         `,
 
         // 6. Clean Minimal
@@ -495,7 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ${submittedToFields(d, 't-field')}
                 </div>
             </div>
-            <div class="t-date">📅 Date of Submission: ${d.date}</div>
+            <div class="t-date">Date of Submission: ${d.date}</div>
         `,
 
         // 7. Tech Geometric
